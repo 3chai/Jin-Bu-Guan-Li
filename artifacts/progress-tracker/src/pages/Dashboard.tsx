@@ -6,11 +6,22 @@ import { AllAssignees } from "@/components/AllAssignees";
 import { AssigneeTasks } from "@/components/AssigneeTasks";
 import { CheckList } from "@/components/CheckList";
 import { CompletedTasks } from "@/components/CompletedTasks";
+import { ProjectDetail } from "@/components/ProjectDetail";
 import { BulkCreate } from "@/components/BulkCreate";
 import { Settings } from "@/components/Settings";
 
 export default function Dashboard() {
   const [activeTab, setActiveTab] = useState("overview");
+  const [selectedProject, setSelectedProject] = useState<string | null>(null);
+
+  const openProject = (name: string) => {
+    setSelectedProject(name);
+    setActiveTab("project");
+  };
+  const closeProject = () => {
+    setSelectedProject(null);
+    setActiveTab("overview");
+  };
 
   const tabOptions = [
     { id: "overview", label: "全体作業状況", icon: "📊" },
@@ -61,7 +72,11 @@ export default function Dashboard() {
 
           <div className="mt-6 bg-white/40 p-1 rounded-2xl min-h-[500px]">
             <TabsContent value="overview" className="mt-0 outline-none">
-              <OverviewSummary />
+              <OverviewSummary onSelectProject={openProject} />
+            </TabsContent>
+
+            <TabsContent value="project" className="mt-0 outline-none">
+              <ProjectDetail projectName={selectedProject} onBack={closeProject} />
             </TabsContent>
             
             <TabsContent value="monthly" className="mt-0 outline-none">

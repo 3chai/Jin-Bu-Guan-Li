@@ -3,7 +3,11 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { getStatusColor, STATUS_OPTIONS } from "@/lib/utils-app";
 
-export function OverviewSummary() {
+interface OverviewSummaryProps {
+  onSelectProject?: (name: string) => void;
+}
+
+export function OverviewSummary({ onSelectProject }: OverviewSummaryProps = {}) {
   const { data: overviews, isLoading, error } = useGetOverviewSummary();
 
   if (isLoading) {
@@ -36,7 +40,17 @@ export function OverviewSummary() {
         <Card key={overview.projectName} className="border-pink-100 shadow-sm hover:shadow-md transition-shadow">
           <CardHeader className="pb-3 border-b border-pink-50 bg-pink-50/50">
             <CardTitle className="flex justify-between items-center text-lg text-pink-900">
-              <span className="truncate" title={overview.projectName}>{overview.projectName}</span>
+              {onSelectProject ? (
+                <button
+                  onClick={() => onSelectProject(overview.projectName)}
+                  className="truncate text-left hover:text-pink-600 hover:underline transition-colors cursor-pointer"
+                  title={`${overview.projectName} の詳細を見る`}
+                >
+                  {overview.projectName}
+                </button>
+              ) : (
+                <span className="truncate" title={overview.projectName}>{overview.projectName}</span>
+              )}
               <span className="text-sm font-normal text-muted-foreground bg-white px-2 py-1 rounded-full border border-pink-100">
                 計 {overview.total} カット
               </span>

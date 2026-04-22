@@ -59,7 +59,7 @@ export function CompletedTasks() {
   }, [completed, selectedProject, selectedMonth, groupBy]);
 
   const formatMonthLabel = (key: string) => {
-    if (key === "未設定") return "📭 終了日未設定";
+    if (key === "未設定") return "📭 完了日未設定";
     const [y, m] = key.split("-");
     return `📅 ${y}年${Number(m)}月`;
   };

@@ -11,4 +11,7 @@ export interface Project {
   name: string;
   /** @nullable */
   category?: string | null;
+  status: string;
+  /** @nullable */
+  completedAt?: string | null;
 }

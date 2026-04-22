@@ -1,4 +1,4 @@
-import { useGetOverviewSummary } from "@workspace/api-client-react";
+import { useGetOverviewSummary, useListProjects } from "@workspace/api-client-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { getStatusColor, STATUS_OPTIONS } from "@/lib/utils-app";
@@ -9,6 +9,7 @@ interface OverviewSummaryProps {
 
 export function OverviewSummary({ onSelectProject }: OverviewSummaryProps = {}) {
   const { data: overviews, isLoading, error } = useGetOverviewSummary();
+  const { data: projects } = useListProjects();
 
   if (isLoading) {
     return (
@@ -34,12 +35,10 @@ export function OverviewSummary({ onSelectProject }: OverviewSummaryProps = {}) 
   if (error) return <div className="text-destructive p-4 bg-destructive/10 rounded-md">読み込みエラーが発生しました。</div>;
   if (!overviews || overviews.length === 0) return <div className="text-center p-12 text-muted-foreground">プロジェクトがありません</div>;
 
-  const COMPLETED_STATUSES = new Set(["完了", "提出済み", "作業不要"]);
-  const activeOverviews = overviews.filter((o) => {
-    const entries = Object.entries(o.statusCounts || {});
-    if (entries.length === 0) return false;
-    return entries.some(([status, count]) => count > 0 && !COMPLETED_STATUSES.has(status));
-  });
+  const completedProjectNames = new Set(
+    (projects ?? []).filter((p) => p.status === "完了").map((p) => p.name)
+  );
+  const activeOverviews = overviews.filter((o) => !completedProjectNames.has(o.projectName));
 
   if (activeOverviews.length === 0) {
     return (

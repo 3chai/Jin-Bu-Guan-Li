@@ -38,6 +38,8 @@ export const projectsTable = pgTable("projects", {
   id: serial("id").primaryKey(),
   name: text("name").notNull().unique(),
   category: text("category"),
+  status: text("status").notNull().default("進行中"),
+  completedAt: text("completed_at"),
 });
 
 export type Task = typeof tasksTable.$inferSelect;

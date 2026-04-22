@@ -96,6 +96,9 @@ export interface Project {
   name: string;
   /** @nullable */
   category?: string | null;
+  status: string;
+  /** @nullable */
+  completedAt?: string | null;
 }
 
 export type ProjectOverviewStatusCounts = { [key: string]: number };
@@ -169,6 +172,23 @@ export const CreateProjectBodyCategory = {
 export type CreateProjectBody = {
   name: string;
   category?: CreateProjectBodyCategory;
+};
+
+export type UpdateProjectBodyStatus =
+  (typeof UpdateProjectBodyStatus)[keyof typeof UpdateProjectBodyStatus];
+
+export const UpdateProjectBodyStatus = {
+  進行中: "進行中",
+  完了: "完了",
+} as const;
+
+export type UpdateProjectBody = {
+  name?: string;
+  /** @nullable */
+  category?: string | null;
+  status?: UpdateProjectBodyStatus;
+  /** @nullable */
+  completedAt?: string | null;
 };
 
 export type DeleteProject200 = {

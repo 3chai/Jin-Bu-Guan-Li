@@ -27,5 +27,7 @@ export * from "./project";
 export * from "./projectOverview";
 export * from "./projectOverviewStatusCounts";
 export * from "./task";
+export * from "./updateProjectBody";
+export * from "./updateProjectBodyStatus";
 export * from "./updateTaskBody";
 export * from "./work";

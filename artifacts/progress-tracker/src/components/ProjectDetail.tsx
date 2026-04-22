@@ -5,12 +5,9 @@ import {
   useListProjects,
   useListMembers,
   useListWorks,
-  useUpdateTask,
-  getListTasksQueryKey,
+  useUpdateProject,
+  getListProjectsQueryKey,
   getGetOverviewSummaryQueryKey,
-  getGetMemberSummaryQueryKey,
-  getGetCheckListQueryKey,
-  getGetMonthlySummaryQueryKey,
 } from "@workspace/api-client-react";
 import { TaskTable } from "./TaskTable";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -42,11 +39,18 @@ export function ProjectDetail({ projectName, onBack }: ProjectDetailProps) {
   const { data: projects } = useListProjects();
   const { data: members } = useListMembers();
   const { data: works } = useListWorks();
-  const updateTask = useUpdateTask();
+  const updateProject = useUpdateProject();
   const queryClient = useQueryClient();
   const [filter, setFilter] = useState<typeof ACTIVE | typeof COMPLETED | typeof ALL>(ACTIVE);
   const [confirmOpen, setConfirmOpen] = useState(false);
+  const [confirmReopen, setConfirmReopen] = useState(false);
   const [completing, setCompleting] = useState(false);
+
+  const project = useMemo(
+    () => (projects ?? []).find((p) => p.name === projectName) ?? null,
+    [projects, projectName]
+  );
+  const isProjectCompleted = project?.status === "完了";
 
   const projectTasks = useMemo(() => {
     if (!tasks || !projectName) return [];
@@ -88,22 +92,34 @@ export function ProjectDetail({ projectName, onBack }: ProjectDetailProps) {
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
   })();
 
-  const handleCompleteAll = async () => {
+  const handleCompleteProject = async () => {
+    if (!project) return;
     setCompleting(true);
     try {
-      const targets = projectTasks.filter((t) => !COMPLETED_STATUSES.has(t.status));
-      for (const t of targets) {
-        await updateTask.mutateAsync({
-          id: t.id,
-          data: { status: "完了", completionDate: today },
-        });
-      }
-      queryClient.invalidateQueries({ queryKey: getListTasksQueryKey() });
+      await updateProject.mutateAsync({
+        id: project.id,
+        data: { status: "完了", completedAt: today },
+      });
+      queryClient.invalidateQueries({ queryKey: getListProjectsQueryKey() });
       queryClient.invalidateQueries({ queryKey: getGetOverviewSummaryQueryKey() });
-      queryClient.invalidateQueries({ queryKey: getGetMemberSummaryQueryKey() });
-      queryClient.invalidateQueries({ queryKey: getGetCheckListQueryKey() });
-      queryClient.invalidateQueries({ queryKey: getGetMonthlySummaryQueryKey() });
       setConfirmOpen(false);
+      onBack();
+    } finally {
+      setCompleting(false);
+    }
+  };
+
+  const handleReopenProject = async () => {
+    if (!project) return;
+    setCompleting(true);
+    try {
+      await updateProject.mutateAsync({
+        id: project.id,
+        data: { status: "進行中", completedAt: null },
+      });
+      queryClient.invalidateQueries({ queryKey: getListProjectsQueryKey() });
+      queryClient.invalidateQueries({ queryKey: getGetOverviewSummaryQueryKey() });
+      setConfirmReopen(false);
     } finally {
       setCompleting(false);
     }
@@ -119,10 +135,24 @@ export function ProjectDetail({ projectName, onBack }: ProjectDetailProps) {
         <h2 className="text-xl font-bold text-pink-900 flex items-center gap-2">
           <span>📦</span>{projectName}
         </h2>
-        <span className="text-sm bg-pink-50 border border-pink-100 px-3 py-1 rounded-full text-pink-700 font-medium ml-auto">
-          計 {projectTasks.length} カット
-        </span>
-        {activeCount > 0 && (
+        {isProjectCompleted ? (
+          <span className="text-sm bg-green-50 border border-green-200 px-3 py-1 rounded-full text-green-700 font-medium ml-auto flex items-center gap-1">
+            🎉 完了済み {project?.completedAt ? `(${project.completedAt})` : ""}
+          </span>
+        ) : (
+          <span className="text-sm bg-pink-50 border border-pink-100 px-3 py-1 rounded-full text-pink-700 font-medium ml-auto">
+            進行中 / 計 {projectTasks.length} カット
+          </span>
+        )}
+        {isProjectCompleted ? (
+          <button
+            onClick={() => setConfirmReopen(true)}
+            disabled={completing}
+            className="bg-white border border-pink-300 text-pink-700 hover:bg-pink-50 font-medium px-4 py-2 rounded-lg shadow-sm transition disabled:opacity-50"
+          >
+            ↩ 進行中に戻す
+          </button>
+        ) : (
           <button
             onClick={() => setConfirmOpen(true)}
             disabled={completing}
@@ -136,19 +166,40 @@ export function ProjectDetail({ projectName, onBack }: ProjectDetailProps) {
       <AlertDialog open={confirmOpen} onOpenChange={setConfirmOpen}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>案件をすべて完了にしますか？</AlertDialogTitle>
+            <AlertDialogTitle>案件を完了にしますか？</AlertDialogTitle>
             <AlertDialogDescription>
-              「{projectName}」の進行中タスク {activeCount} 件をすべて「完了」に変更し、完了日を本日（{today}）に設定します。
+              「{projectName}」を完了案件に移動します（完了日: {today}）。個別タスクのステータスはそのまま残ります。
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel disabled={completing}>キャンセル</AlertDialogCancel>
             <AlertDialogAction
-              onClick={(e) => { e.preventDefault(); handleCompleteAll(); }}
+              onClick={(e) => { e.preventDefault(); handleCompleteProject(); }}
               disabled={completing}
               className="bg-pink-600 hover:bg-pink-700"
             >
               {completing ? "処理中..." : "完了にする"}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+
+      <AlertDialog open={confirmReopen} onOpenChange={setConfirmReopen}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>案件を進行中に戻しますか？</AlertDialogTitle>
+            <AlertDialogDescription>
+              「{projectName}」を進行中案件に戻します。
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel disabled={completing}>キャンセル</AlertDialogCancel>
+            <AlertDialogAction
+              onClick={(e) => { e.preventDefault(); handleReopenProject(); }}
+              disabled={completing}
+              className="bg-pink-600 hover:bg-pink-700"
+            >
+              {completing ? "処理中..." : "戻す"}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

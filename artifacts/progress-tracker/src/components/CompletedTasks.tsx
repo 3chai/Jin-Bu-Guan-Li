@@ -5,8 +5,6 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Label } from "@/components/ui/label";
 
-const COMPLETED_STATUSES = new Set(["完了", "提出済み", "作業不要"]);
-
 export function CompletedTasks() {
   const { data: tasks, isLoading } = useListTasks();
   const { data: projects } = useListProjects();
@@ -17,14 +15,33 @@ export function CompletedTasks() {
   const [selectedMonth, setSelectedMonth] = useState<string>("__all__");
   const [groupBy, setGroupBy] = useState<"project" | "month">("month");
 
+  const completedProjects = useMemo(
+    () => (projects ?? []).filter((p) => p.status === "完了"),
+    [projects]
+  );
+
+  const completedProjectNames = useMemo(
+    () => new Set(completedProjects.map((p) => p.name)),
+    [completedProjects]
+  );
+
+  const projectCompletedAt = useMemo(() => {
+    const map: Record<string, string | null> = {};
+    completedProjects.forEach((p) => {
+      map[p.name] = p.completedAt ?? null;
+    });
+    return map;
+  }, [completedProjects]);
+
   const completed = useMemo(() => {
     if (!tasks) return [];
-    return tasks.filter((t) => COMPLETED_STATUSES.has(t.status));
-  }, [tasks]);
+    return tasks.filter((t) => completedProjectNames.has(t.projectName));
+  }, [tasks, completedProjectNames]);
 
-  const monthOf = (t: { completionDate?: string | null }) => {
-    if (!t.completionDate) return "未設定";
-    const s = String(t.completionDate).replace(/\//g, "-");
+  const monthOf = (t: { projectName: string }) => {
+    const ca = projectCompletedAt[t.projectName];
+    if (!ca) return "未設定";
+    const s = String(ca).replace(/\//g, "-");
     const m = s.match(/^(\d{4})-(\d{2})/);
     return m ? `${m[1]}-${m[2]}` : "未設定";
   };

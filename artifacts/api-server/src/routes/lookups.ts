@@ -5,6 +5,8 @@ import {
   CreateMemberBody,
   CreateWorkBody,
   CreateProjectBody,
+  UpdateProjectBody,
+  UpdateProjectParams,
   DeleteMemberParams,
   DeleteWorkParams,
   DeleteProjectParams,
@@ -64,6 +66,21 @@ router.post("/projects", async (req, res) => {
       set: { name: body.name, category: body.category ?? null },
     })
     .returning();
+  res.json(row);
+});
+router.patch("/projects/:id", async (req, res) => {
+  const { id } = UpdateProjectParams.parse(req.params);
+  const body = UpdateProjectBody.parse(req.body);
+  const updates: Record<string, unknown> = {};
+  if (body.name !== undefined) updates.name = body.name;
+  if (body.category !== undefined) updates.category = body.category;
+  if (body.status !== undefined) updates.status = body.status;
+  if (body.completedAt !== undefined) updates.completedAt = body.completedAt;
+  const [row] = await db.update(projectsTable).set(updates).where(eq(projectsTable.id, id)).returning();
+  if (!row) {
+    res.status(404).json({ error: "Project not found" });
+    return;
+  }
   res.json(row);
 });
 router.delete("/projects/:id", async (req, res) => {

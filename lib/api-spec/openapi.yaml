@@ -311,6 +311,31 @@ paths:
             application/json:
               schema: { $ref: "#/components/schemas/Project" }
   /projects/{id}:
+    patch:
+      operationId: updateProject
+      tags: [projects]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name: { type: string }
+                category: { type: ["string", "null"] }
+                status: { type: string, enum: ["進行中", "完了"] }
+                completedAt: { type: ["string", "null"] }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Project" }
     delete:
       operationId: deleteProject
       tags: [projects]
@@ -418,7 +443,9 @@ components:
         id: { type: integer }
         name: { type: string }
         category: { type: ["string", "null"] }
-      required: [id, name]
+        status: { type: string }
+        completedAt: { type: ["string", "null"] }
+      required: [id, name, status]
 
     ProjectOverview:
       type: object

@@ -237,6 +237,8 @@ export const ListProjectsResponseItem = zod.object({
   id: zod.number(),
   name: zod.string(),
   category: zod.string().nullish(),
+  status: zod.string(),
+  completedAt: zod.string().nullish(),
 });
 export const ListProjectsResponse = zod.array(ListProjectsResponseItem);
 
@@ -249,6 +251,27 @@ export const CreateProjectResponse = zod.object({
   id: zod.number(),
   name: zod.string(),
   category: zod.string().nullish(),
+  status: zod.string(),
+  completedAt: zod.string().nullish(),
+});
+
+export const UpdateProjectParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+export const UpdateProjectBody = zod.object({
+  name: zod.string().optional(),
+  category: zod.string().nullish(),
+  status: zod.enum(["進行中", "完了"]).optional(),
+  completedAt: zod.string().nullish(),
+});
+
+export const UpdateProjectResponse = zod.object({
+  id: zod.number(),
+  name: zod.string(),
+  category: zod.string().nullish(),
+  status: zod.string(),
+  completedAt: zod.string().nullish(),
 });
 
 export const DeleteProjectParams = zod.object({

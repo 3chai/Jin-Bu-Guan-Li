@@ -1,20 +1,47 @@
-// Export your models here. Add one export per file
-// export * from "./posts";
-//
-// Each model/table should ideally be split into different files.
-// Each model/table should define a Drizzle table, insert schema, and types:
-//
-//   import { pgTable, text, serial } from "drizzle-orm/pg-core";
-//   import { createInsertSchema } from "drizzle-zod";
-//   import { z } from "zod/v4";
-//
-//   export const postsTable = pgTable("posts", {
-//     id: serial("id").primaryKey(),
-//     title: text("title").notNull(),
-//   });
-//
-//   export const insertPostSchema = createInsertSchema(postsTable).omit({ id: true });
-//   export type InsertPost = z.infer<typeof insertPostSchema>;
-//   export type Post = typeof postsTable.$inferSelect;
+import { pgTable, serial, text, timestamp, index } from "drizzle-orm/pg-core";
 
-export {}
+export const tasksTable = pgTable(
+  "tasks",
+  {
+    id: serial("id").primaryKey(),
+    projectName: text("project_name").notNull(),
+    cutNo: text("cut_no").notNull(),
+    assignee: text("assignee").notNull(),
+    workContent: text("work_content").notNull(),
+    status: text("status").notNull(),
+    checker: text("checker"),
+    upPlannedDate: text("up_planned_date"),
+    deadlineDate: text("deadline_date"),
+    completionDate: text("completion_date"),
+    notes: text("notes"),
+    createdAt: timestamp("created_at").defaultNow().notNull(),
+    updatedAt: timestamp("updated_at").defaultNow().notNull(),
+  },
+  (t) => ({
+    projectIdx: index("tasks_project_idx").on(t.projectName),
+    assigneeIdx: index("tasks_assignee_idx").on(t.assignee),
+    statusIdx: index("tasks_status_idx").on(t.status),
+  })
+);
+
+export const membersTable = pgTable("members", {
+  id: serial("id").primaryKey(),
+  name: text("name").notNull().unique(),
+});
+
+export const worksTable = pgTable("works", {
+  id: serial("id").primaryKey(),
+  name: text("name").notNull().unique(),
+});
+
+export const projectsTable = pgTable("projects", {
+  id: serial("id").primaryKey(),
+  name: text("name").notNull().unique(),
+  category: text("category"),
+});
+
+export type Task = typeof tasksTable.$inferSelect;
+export type InsertTask = typeof tasksTable.$inferInsert;
+export type Member = typeof membersTable.$inferSelect;
+export type Work = typeof worksTable.$inferSelect;
+export type Project = typeof projectsTable.$inferSelect;

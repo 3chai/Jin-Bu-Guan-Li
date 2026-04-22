@@ -1,22 +1,24 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: アニメ進捗管理 API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
-    description: Health operations
+  - name: tasks
+  - name: members
+  - name: works
+  - name: projects
+  - name: summary
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,13 +26,430 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /tasks:
+    get:
+      operationId: listTasks
+      tags: [tasks]
+      summary: List all tasks
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Task" }
+    post:
+      operationId: createTask
+      tags: [tasks]
+      summary: Create a single task
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/CreateTaskBody" }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Task" }
+
+  /tasks/bulk:
+    post:
+      operationId: bulkCreateTasks
+      tags: [tasks]
+      summary: Bulk create tasks (まとめ登録)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/BulkCreateBody" }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  created: { type: integer }
+                required: [created]
+
+  /tasks/{id}:
+    patch:
+      operationId: updateTask
+      tags: [tasks]
+      summary: Update task fields
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/UpdateTaskBody" }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Task" }
+    delete:
+      operationId: deleteTask
+      tags: [tasks]
+      summary: Delete task
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success: { type: boolean }
+                required: [success]
+
+  /summary/overview:
+    get:
+      operationId: getOverviewSummary
+      tags: [summary]
+      summary: Per-project / per-status counts
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/ProjectOverview" }
+
+  /summary/members:
+    get:
+      operationId: getMemberSummary
+      tags: [summary]
+      summary: Per-member status counts
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/MemberSummary" }
+
+  /summary/monthly:
+    get:
+      operationId: getMonthlySummary
+      tags: [summary]
+      summary: Monthly completed counts per member
+      parameters:
+        - name: month
+          in: query
+          required: false
+          schema: { type: string, description: "YYYY-MM" }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/MonthlyRow" }
+
+  /summary/checklist:
+    get:
+      operationId: getCheckList
+      tags: [summary]
+      summary: Tasks waiting for check
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Task" }
+
+  /members:
+    get:
+      operationId: listMembers
+      tags: [members]
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Member" }
+    post:
+      operationId: createMember
+      tags: [members]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name: { type: string }
+              required: [name]
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Member" }
+  /members/{id}:
+    delete:
+      operationId: deleteMember
+      tags: [members]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success: { type: boolean }
+                required: [success]
+
+  /works:
+    get:
+      operationId: listWorks
+      tags: [works]
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Work" }
+    post:
+      operationId: createWork
+      tags: [works]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name: { type: string }
+              required: [name]
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Work" }
+  /works/{id}:
+    delete:
+      operationId: deleteWork
+      tags: [works]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success: { type: boolean }
+                required: [success]
+
+  /projects:
+    get:
+      operationId: listProjects
+      tags: [projects]
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Project" }
+    post:
+      operationId: createProject
+      tags: [projects]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name: { type: string }
+                category: { type: string, enum: ["メイン", "サブ"] }
+              required: [name]
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Project" }
+  /projects/{id}:
+    delete:
+      operationId: deleteProject
+      tags: [projects]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success: { type: boolean }
+                required: [success]
+
 components:
   schemas:
     HealthStatus:
       type: object
       properties:
-        status:
-          type: string
-      required:
-        - status
+        status: { type: string }
+      required: [status]
 
+    Task:
+      type: object
+      properties:
+        id: { type: integer }
+        projectName: { type: string }
+        cutNo: { type: string }
+        assignee: { type: string }
+        workContent: { type: string }
+        status: { type: string }
+        checker: { type: ["string", "null"] }
+        upPlannedDate: { type: ["string", "null"], description: "YYYY-MM-DD" }
+        deadlineDate: { type: ["string", "null"] }
+        completionDate: { type: ["string", "null"] }
+        notes: { type: ["string", "null"] }
+      required: [id, projectName, cutNo, assignee, workContent, status]
+
+    CreateTaskBody:
+      type: object
+      properties:
+        projectName: { type: string }
+        cutNo: { type: string }
+        assignee: { type: string }
+        workContent: { type: string }
+        status: { type: string }
+        checker: { type: ["string", "null"] }
+        upPlannedDate: { type: ["string", "null"] }
+        deadlineDate: { type: ["string", "null"] }
+        notes: { type: ["string", "null"] }
+      required: [projectName, cutNo, assignee, workContent, status]
+
+    UpdateTaskBody:
+      type: object
+      properties:
+        projectName: { type: string }
+        cutNo: { type: string }
+        assignee: { type: string }
+        workContent: { type: string }
+        status: { type: string }
+        checker: { type: ["string", "null"] }
+        upPlannedDate: { type: ["string", "null"] }
+        deadlineDate: { type: ["string", "null"] }
+        completionDate: { type: ["string", "null"] }
+        notes: { type: ["string", "null"] }
+
+    BulkCreateBody:
+      type: object
+      properties:
+        projectName: { type: string }
+        assignee: { type: string }
+        workContent: { type: string }
+        status: { type: string }
+        checker: { type: ["string", "null"] }
+        upPlannedDate: { type: ["string", "null"] }
+        deadlineDate: { type: ["string", "null"] }
+        notes: { type: ["string", "null"] }
+        cutNos:
+          type: array
+          items: { type: string }
+      required: [projectName, assignee, workContent, status, cutNos]
+
+    Member:
+      type: object
+      properties:
+        id: { type: integer }
+        name: { type: string }
+      required: [id, name]
+
+    Work:
+      type: object
+      properties:
+        id: { type: integer }
+        name: { type: string }
+      required: [id, name]
+
+    Project:
+      type: object
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        category: { type: ["string", "null"] }
+      required: [id, name]
+
+    ProjectOverview:
+      type: object
+      properties:
+        projectName: { type: string }
+        category: { type: ["string", "null"] }
+        statusCounts:
+          type: object
+          additionalProperties: { type: integer }
+        total: { type: integer }
+      required: [projectName, statusCounts, total]
+
+    MemberSummary:
+      type: object
+      properties:
+        name: { type: string }
+        statusCounts:
+          type: object
+          additionalProperties: { type: integer }
+        total: { type: integer }
+      required: [name, statusCounts, total]
+
+    MonthlyRow:
+      type: object
+      properties:
+        assignee: { type: string }
+        loCount: { type: integer }
+        gengaCount: { type: integer }
+        niGenCount: { type: integer }
+        loSakkanCount: { type: integer }
+        gengaSakkanCount: { type: integer }
+        totalRows: { type: integer }
+        totalCuts: { type: integer }
+      required: [assignee, loCount, gengaCount, niGenCount, loSakkanCount, gengaSakkanCount, totalRows, totalCuts]

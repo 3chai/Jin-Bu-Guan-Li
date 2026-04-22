@@ -1,0 +1,1853 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.4">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.tab-bar {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>position: fixed;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>top: 0;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>background: #fff0f6;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>padding: 6px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>flex-wrap: wrap;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>gap: 6px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>border-bottom: 1px solid #ffcce0;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>justify-content: center;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>z-index: 1000;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.tab-button {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>background: linear-gradient(135deg, #ffd6e8, #ffc1d9);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>border: 1px solid #ffbcd1;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>border-radius: 14px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>padding: 4px 10px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>font-size: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>font-weight: bold;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>transition: all 0.2s ease;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.tab-button:hover {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>background: linear-gradient(135deg, #ffbfd4, #ffa4c2);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>transform: translateY(-1px);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>/* 🌸 Cute Button Styles (Global) */</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.cute-link {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>display: inline-block;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>padding: 4px 10px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>background: linear-gradient(135deg, #ffe1f0, #ffc6de);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>border: 1px solid #ffbcd1;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>border-radius: 14px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>color: #555;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>font-weight: bold;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>font-size: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>text-decoration: none;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>box-shadow: 0 2px 4px rgba(0,0,0,0.08);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>transition: all 0.2s ease;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.cute-link:hover {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>background: linear-gradient(135deg, #ffbfd4, #ffa4c2);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>transform: translateY(-1px);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>color: #333;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.cute-summary-button {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>display: inline;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>background: none !important;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>border: none;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>color: #333;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>font-weight: bold;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>font-size: 13px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>text-decoration: underline;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>transition: color 0.2s ease;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.cute-summary-button:hover {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>color: #ff6699;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>background: none !important;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.multi-add-button {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>display: block;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>margin-left: auto;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>margin-top: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>padding: 8px 18px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>background: linear-gradient(135deg, #ffd6e8, #ffc1d9);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>border: none;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>border-radius: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>color: #333;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>font-size: 13px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>font-weight: bold;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>box-shadow: 0 2px 5px rgba(0,0,0,0.1);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>transition: all 0.2s ease;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.multi-add-button:hover {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>background: linear-gradient(135deg, #ffb6c1, #ff94b2);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>transform: translateY(-2px);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>button {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>background: linear-gradient(135deg, #fff0f6, #ffe6ec);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>border: 1px solid #ffcce0;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>border-radius: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>padding: 6px 14px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>color: #444;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>font-size: 13px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>margin: 3px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>transition: all 0.2s ease;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>button:hover {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>background: linear-gradient(135deg, #ffd6e8, #ffc1d9);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>transform: translateY(-1px);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>@keyframes blink {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>0% <span class="Apple-converted-space">  </span>{ background-color: #f8b7b7; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>50%<span class="Apple-converted-space">  </span>{ background-color: #ffffff; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>100% { background-color: #f8b7b7; }</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.blink-deadline {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>animation: blink 1s infinite;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>@keyframes blinkButton {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>0%, 100% { background-color: #ff9ecb; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>50% { background-color: #ffffff; color: #ff6f91; }</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.blink-button {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>animation: blinkButton 1s infinite;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>/* 備考入力フィールドのはみ出し防止 */</p>
+<p class="p1"><span class="Apple-converted-space">      </span>table input[type="text"] {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>max-width: 95%;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>box-sizing: border-box;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>overflow: hidden;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>text-overflow: ellipsis;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;body style="font-family:'Yu Gothic UI', sans-serif; background:#fffafc;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="tab-bar" style="display:flex; flex-direction:column; align-items:center; gap:6px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;!-- ✅ 上部：全体作業 + 作業者 --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div id="main-group" style="display:flex; flex-wrap:wrap; justify-content:center; gap:6px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button class="tab-button" onclick="showSummary()"&gt;📊 全体作業状況&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button class="tab-button" onclick="loadMonthlySummary()"&gt;📈 月次&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button class="tab-button" onclick="showAllMemberTables()"&gt;👥 全員の手持ちを見る&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="memberTabs" style="display:flex; flex-wrap:wrap; justify-content:center; gap:6px;"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;button id="undoButton" onclick="undoLastChange()" style="</p>
+<p class="p1"><span class="Apple-converted-space">      </span>position: fixed;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>top: 70px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>left: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: linear-gradient(135deg,#dfffea,#a3e4d7);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: none;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 16px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 6px 14px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-weight: bold;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>box-shadow: 0 2px 5px rgba(0,0,0,0.1);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>z-index: 9999;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>opacity: 0.6;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>transition: all 0.2s ease;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>"&gt;↩️ Undo&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>#undoButton:hover {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>opacity: 1;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>transform: scale(1.05);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>background: linear-gradient(135deg,#c1f3df,#8de0c1);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- まとめ登録 --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.multi-add-table {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>font-size: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>border-collapse: collapse;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.multi-add-table td {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>padding: 6px 8px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>vertical-align: middle;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.multi-add-table td:first-child {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>width: 180px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>text-align: right;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>font-weight: bold;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>color: #333;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.multi-add-table input,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.multi-add-table select {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>box-sizing: border-box;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>font-size: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>/* datalist の位置ずれ防止 */</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.dropdown-wrapper {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>position: relative;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>display: inline-block;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>overflow: visible;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>input[list], select {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>position: relative;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>z-index: 10;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>transform: translateZ(0);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>-webkit-transform: translateZ(0);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.custom-dropdown {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>position: absolute;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>top: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>left: 0;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>background: #fff;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>border: 1px solid #ccc;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>border-radius: 4px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>max-height: 180px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>overflow-y: auto;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>z-index: 9999;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>display: none;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.custom-dropdown li {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>padding: 4px 8px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.custom-dropdown li:hover {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>background: #f0f0f0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.multi-add-wrapper {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>max-width: 600px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>margin-left: auto;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>margin-right: auto;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>background: #fffafc;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>border-radius: 6px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>padding: 10px 20px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>box-shadow: 0 0 6px rgba(0,0,0,0.05);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>/* .multi-add-button and button styles moved to global style above */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="multi-add-wrapper"&gt;&lt;br&gt;&lt;br&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;h3&gt;担当で複数カット追加&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;table class="multi-add-table"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;td&gt;案件名：&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="dropdown-wrapper"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;input id="multiProject" type="text" autocomplete="off" placeholder="新規または選択" onfocus="showProjectDropdown()" oninput="filterProjectList(this.value)"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;ul id="projectDropdown" class="custom-dropdown"&gt;&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;select id="multiProjectType" style="margin-top:4px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;option value="メイン"&gt;メイン&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;option value="サブ"&gt;サブ&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;td&gt;Cut No：&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;input id="multiCuts" type="text" placeholder="1 2 3 または 1〜10"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;td&gt;担当者：&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;select id="multiName"&gt;&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;td&gt;作業内容：&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;select id="multiWork"&gt;&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;td&gt;ステータス：&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;select id="multiStatus"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;option&gt;素材待ち&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;option selected&gt;作業前&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;option&gt;作業中&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;option&gt;チェック待ち&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;option&gt;チェックOK&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;option&gt;リテイク&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;option&gt;2原対応&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;option&gt;作業不要&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;option&gt;提出済み&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;option&gt;完了&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;td&gt;チェック者：&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;select id="multiChecker"&gt;&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/table&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button class="multi-add-button" onclick="addMultiCuts()"&gt;＋ 登録&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;hr&gt;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- フィルタ --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;label&gt;案件：&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;select id="projectFilter"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;option value=""&gt;すべて&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;label&gt;担当者：&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;select id="memberFilter"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;option value=""&gt;すべて&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;label&gt;ステータス：&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;select id="status"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;option value=""&gt;すべて&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;option&gt;素材待ち&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;option&gt;作業前&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;option&gt;作業中&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;option&gt;チェック待ち&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;option&gt;2原対応&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;option&gt;作業不要&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;option&gt;提出済み&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;option&gt;完了&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/select&gt;&lt;br&gt;&lt;br&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div style="display:flex; align-items:center; justify-content:space-between; width:100%; flex-wrap:wrap; gap:6px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div style="display:flex; gap:6px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button onclick="loadData()"&gt;フィルターを反映&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button onclick="showProjects()"&gt;メイン案件進捗&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button onclick="showCheckList()"&gt;チェック待ち一覧&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div id="checkerButtons" style="display:flex; gap:6px; justify-content:flex-end;"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1">&lt;div id="table"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="projectTable" style="display:none;"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="monthlySummary" style="margin-top:20px;"&gt;&lt;/div&gt;</p>
+<p class="p1">function loadMonthlySummary() {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const now = new Date();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>google.script.run</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.withSuccessHandler(renderMonthlySummary)</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.getMonthlySummaryData(now);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function renderMonthlySummary(data) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (!data || data.length === 0) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('monthlySummary').innerHTML = '&lt;p&gt;月次データがありません&lt;/p&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>let html = '&lt;h3&gt;📊 今月の終了数&lt;/h3&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>html += '&lt;table border="1" cellspacing="0" style="width:100%; text-align:center; font-size:13px;"&gt;';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>html += '&lt;tr style="background:#ffe4f0;"&gt;' +</p>
+<p class="p1"><span class="Apple-converted-space">          </span>'&lt;th&gt;担当者&lt;/th&gt;' +</p>
+<p class="p1"><span class="Apple-converted-space">          </span>'&lt;th&gt;LO&lt;/th&gt;' +</p>
+<p class="p1"><span class="Apple-converted-space">          </span>'&lt;th&gt;原画&lt;/th&gt;' +</p>
+<p class="p1"><span class="Apple-converted-space">          </span>'&lt;th&gt;2原&lt;/th&gt;' +</p>
+<p class="p1"><span class="Apple-converted-space">          </span>'&lt;th&gt;LO作監&lt;/th&gt;' +</p>
+<p class="p1"><span class="Apple-converted-space">          </span>'&lt;th&gt;原画作監&lt;/th&gt;' +</p>
+<p class="p1"><span class="Apple-converted-space">          </span>'&lt;th&gt;総行数&lt;/th&gt;' +</p>
+<p class="p1"><span class="Apple-converted-space">          </span>'&lt;th&gt;総カット&lt;/th&gt;' +</p>
+<p class="p1"><span class="Apple-converted-space">          </span>'&lt;/tr&gt;';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>data.forEach(row =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>html += `&lt;tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;td&gt;${row['担当者']}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;td&gt;${row['LO終了数']}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;td&gt;${row['原画終了数']}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;td&gt;${row['2原終了数']}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;td&gt;${row['LO作監終了数']}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;td&gt;${row['原画作監終了数']}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;td&gt;${row['総終了行数']}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;td&gt;${row['総終了カット数']}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/tr&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>html += '&lt;/table&gt;';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('monthlySummary').innerHTML = html;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">     </span>&lt;!-- 案件ごとの一覧表示 --&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// ==== Undo Button Logic ====</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let lastChangeStack = [];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>function saveLastChange(project, cutNo, name, field, oldValue, newValue) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>lastChangeStack.push({ project, cutNo, name, field, oldValue, newValue });</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('undoButton').style.opacity = 1;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>function undoLastChange() {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const last = lastChangeStack.pop();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (!last) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>alert('元に戻す変更がありません');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const { project, cutNo, name, field, oldValue } = last;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>let fn;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (field === 'status') fn = 'updateStatusByRow';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>else if (field === 'note') fn = 'updateNoteByRow';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>else if (field === 'work') fn = 'updateWorkByRow';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>else {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>alert('Undo対象が不明です');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>google.script.run</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.withSuccessHandler(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>console.log(`↩️ ${project} ${cutNo} ${name} の ${field} を ${oldValue} に戻しました`);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// 対象行のみを即時ローカル反映（全体再読み込みなし）</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const rows = findTargetRows(project, cutNo);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>rows.forEach(row =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const selects = row.querySelectorAll('select');</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const inputs = row.querySelectorAll('input[type="text"]');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (field === 'status') {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const sel = Array.from(selects).find(s =&gt; STATUS_OPTIONS.includes(s.value));</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (sel) sel.value = oldValue;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>recolorRow(row);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>} else if (field === 'note') {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const input = Array.from(inputs).find(i =&gt; i.title !== undefined);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (input) {</p>
+<p class="p1"><span class="Apple-converted-space">              </span>input.value = oldValue;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>input.title = oldValue;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">          </span>} else if (field === 'work') {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const sel = Array.from(selects).find(s =&gt; WORK_OPTIONS.includes(s.value));</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (sel) sel.value = oldValue;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p1"><span class="Apple-converted-space">      </span>})</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.withFailureHandler(err =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>console.error('❌ Undo 失敗:', err);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>alert('元に戻す処理に失敗しました');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>})[fn](project, cutNo, name, oldValue);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (lastChangeStack.length === 0) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('undoButton').style.opacity = 0.6;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// 🔔 チェック一覧ボタンの締切日点滅チェック</p>
+<p class="p1"><span class="Apple-converted-space">  </span>function checkDeadlineToday() {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>google.script.run.withSuccessHandler(data =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const today = new Date().toISOString().split('T')[0];</p>
+<p class="p1"><span class="Apple-converted-space">      </span>let hasTodayDeadline = false;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>data.forEach(row =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (row['締切日']) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const due = new Date(row['締切日'].replace(/-/g, '/')).toISOString().split('T')[0];</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (due === today) hasTodayDeadline = true;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const btn = document.getElementById('checkListButton');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (btn) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (hasTodayDeadline) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>btn.classList.add('blink-button');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>btn.classList.remove('blink-button');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}).getAllData();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// ===== チェック者リスト管理 =====</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let CHECKER_OPTIONS = [];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>google.script.run.withSuccessHandler(list =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>CHECKER_OPTIONS = list;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}).getCheckerList();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// ===== メンバーリスト管理 =====</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let MEMBER_OPTIONS = [];</p>
+<p class="p1"><span class="Apple-converted-space">  </span>google.script.run.withSuccessHandler(list =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>MEMBER_OPTIONS = list;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}).getMemberListForDropdown();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>function makeCheckerSelect(project, cutNo, name, current) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let s = `&lt;select onchange="updateChecker('${project}', '${cutNo}', '${name}', this.value)"&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>s += `&lt;option value=""&gt;（未指定）&lt;/option&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>CHECKER_OPTIONS.forEach(opt =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const sel = (opt === current) ? 'selected' : '';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>s += `&lt;option ${sel}&gt;${opt}&lt;/option&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p1"><span class="Apple-converted-space">    </span>s += '&lt;/select&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>return s;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>function updateChecker(project, cutNo, name, newChecker) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// 変更前の値を取得</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const rows = findTargetRows(project, cutNo);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let oldChecker = '';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (rows.length &gt; 0) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const selects = rows[0].querySelectorAll('select');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const lastSel = selects[selects.length - 1];</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (lastSel) oldChecker = lastSel.value || '';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>saveLastChange(project, cutNo, name, 'checker', oldChecker, newChecker);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>google.script.run</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.withSuccessHandler(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>console.log(`✅ チェック者更新: ${project} ${cutNo} ${name} -&gt; ${newChecker}`);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>rows.forEach(row =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const selects = row.querySelectorAll('select');</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const lastSel = selects[selects.length - 1];</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (lastSel) lastSel.value = newChecker || '';</p>
+<p class="p1"><span class="Apple-converted-space">          </span>recolorRow(row);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p1"><span class="Apple-converted-space">      </span>})</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.withFailureHandler(err =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>console.error('❌ チェック者更新エラー:', err);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>alert('チェック者の更新に失敗しました');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>})</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.updateCheckerByRow(project, cutNo, name, newChecker, true);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// 案件ごとの一覧を取得して描画</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const STATUS_OPTIONS = [</p>
+<p class="p1"><span class="Apple-converted-space">        </span>"素材待ち","作業前","作業中","チェック待ち","チェックOK","リテイク",</p>
+<p class="p1"><span class="Apple-converted-space">        </span>"2原対応","作業不要","提出済み","完了"</p>
+<p class="p1"><span class="Apple-converted-space">      </span>];</p>
+<p class="p1"><span class="Apple-converted-space">      </span>let WORK_OPTIONS = [];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// ---- helpers: find target row &amp; recolor it ----</p>
+<p class="p1"><span class="Apple-converted-space">      </span>function findTargetRows(project, cutNo) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const rows = Array.from(document.querySelectorAll('#table table tr'));</p>
+<p class="p1"><span class="Apple-converted-space">        </span>rows.shift(); // drop header</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return rows.filter(row =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const tds = row.querySelectorAll('td');</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (tds.length &lt; 2) return false;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const projCell = tds[0].textContent || '';</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const cutCell<span class="Apple-converted-space">  </span>= (tds[1].textContent || '').trim();</p>
+<p class="p1"><span class="Apple-converted-space">          </span>return projCell.includes(project) &amp;&amp; cutCell === String(cutNo).trim();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>function recolorRow(row) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const statusSel = Array.from(row.querySelectorAll('select')).find(sel =&gt; STATUS_OPTIONS.includes(sel.value));</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const status = statusSel ? statusSel.value : '';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const dates = row.querySelectorAll('input[type="date"]');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const up<span class="Apple-converted-space">  </span>= dates[0]?.value || '';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const due = dates[1]?.value || '';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>row.style.background = getColor(status, up, due);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// 🌸 メンバーごとの色割り当てを安定化</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const memberColorMap = {};</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const colorMap = {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>'ウーカタ': '#b3e5fc', // 水色</p>
+<p class="p1"><span class="Apple-converted-space">        </span>'みずいろ': '#b3e5fc',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>'マイル': '#dcedc8', // 黄緑</p>
+<p class="p1"><span class="Apple-converted-space">        </span>'りあ': '#f8bbd0', <span class="Apple-converted-space">  </span>// 赤ピンク</p>
+<p class="p1"><span class="Apple-converted-space">        </span>'泰': '#cfd8dc', <span class="Apple-converted-space">    </span>// グレー</p>
+<p class="p1"><span class="Apple-converted-space">        </span>'ちゃい': '#ffccbc', // サーモンピンク</p>
+<p class="p1"><span class="Apple-converted-space">      </span>};</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const colorPalette = [</p>
+<p class="p1"><span class="Apple-converted-space">        </span>'#ffe0b2', // soft orange</p>
+<p class="p1"><span class="Apple-converted-space">        </span>'#fff9c4', // pale yellow</p>
+<p class="p1"><span class="Apple-converted-space">        </span>'#dcedc8', // soft green</p>
+<p class="p1"><span class="Apple-converted-space">        </span>'#b3e5fc', // light blue</p>
+<p class="p1"><span class="Apple-converted-space">        </span>'#f8bbd0', // pink</p>
+<p class="p1"><span class="Apple-converted-space">        </span>'#e1bee7', // lavender</p>
+<p class="p1"><span class="Apple-converted-space">        </span>'#c8e6c9', // mint</p>
+<p class="p1"><span class="Apple-converted-space">        </span>'#ffccbc', // salmon</p>
+<p class="p1"><span class="Apple-converted-space">        </span>'#f0f4c3', // pale lime</p>
+<p class="p1"><span class="Apple-converted-space">        </span>'#f3e5f5', // lilac</p>
+<p class="p1"><span class="Apple-converted-space">        </span>'#bbdefb', // pastel sky</p>
+<p class="p1"><span class="Apple-converted-space">        </span>'#ffcdd2', // light rose</p>
+<p class="p1"><span class="Apple-converted-space">        </span>'#d1c4e9', // soft violet</p>
+<p class="p1"><span class="Apple-converted-space">        </span>'#c5cae9', // cool pastel blue</p>
+<p class="p1"><span class="Apple-converted-space">        </span>'#ffe082', // warm pastel yellow</p>
+<p class="p1"><span class="Apple-converted-space">      </span>];</p>
+<p class="p1"><span class="Apple-converted-space">      </span>function fillMemberDropdown(list) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const sel = document.getElementById('multiName');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>sel.innerHTML = list.map(n =&gt; `&lt;option&gt;${n}&lt;/option&gt;`).join('');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// 🌸 動的タブ生成</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const tabContainer = document.getElementById('memberTabs');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (tabContainer) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>tabContainer.innerHTML = list.map((name, i) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!memberColorMap[name]) {</p>
+<p class="p1"><span class="Apple-converted-space">              </span>memberColorMap[name] = colorMap[name] || colorPalette[i % colorPalette.length];</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const color = memberColorMap[name];</p>
+<p class="p1"><span class="Apple-converted-space">            </span>return `&lt;button class="tab-button" id="tab-${name}" style="background:${color}" onclick="showMemberCuts('${name}')"&gt;${name}&lt;/button&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>}).join('');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>function fillWorkDropdown(list) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const sel = document.getElementById('multiWork');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>sel.innerHTML = list.map(w =&gt; `&lt;option&gt;${w}&lt;/option&gt;`).join('');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// 新しい addMultiCuts: 柔軟な入力・範囲展開・不要な文字除去</p>
+<p class="p1"><span class="Apple-converted-space">      </span>function addMultiCuts() {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const project = document.getElementById('multiProject').value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const projectType = document.getElementById('multiProjectType').value;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let cutsInput = document.getElementById('multiCuts').value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const name = document.getElementById('multiName').value;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const work = document.getElementById('multiWork').value;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const status = document.getElementById('multiStatus').value;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const checker = document.getElementById('multiChecker').value;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (!project || !cutsInput || !name) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>alert('案件名・カット・名前は必須です');</p>
+<p class="p1"><span class="Apple-converted-space">          </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const projectList = (window._projectList || []).map(p =&gt; p.trim());</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (!projectList.includes(project.trim())) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const confirmAdd = confirm(`案件「${project}」は登録されていません。${projectType}として新規追加しますか？`);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (confirmAdd) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>google.script.run</p>
+<p class="p1"><span class="Apple-converted-space">              </span>.withSuccessHandler(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>alert(`案件「${project}」を${projectType}として登録しました。`);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>google.script.run.withSuccessHandler(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>proceedAddMultiCuts(); // 再帰的にカット追加処理へ</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}).getProjectListForDropdown();</p>
+<p class="p1"><span class="Apple-converted-space">              </span>})</p>
+<p class="p1"><span class="Apple-converted-space">              </span>.withFailureHandler(err =&gt; alert("案件登録に失敗しました: " + err.message))</p>
+<p class="p1"><span class="Apple-converted-space">              </span>.addProjectToSheet(project, projectType);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>alert('登録をキャンセルしました。');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>proceedAddMultiCuts();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>function proceedAddMultiCuts() {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const project = document.getElementById('multiProject').value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let cutsInput = document.getElementById('multiCuts').value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const name = document.getElementById('multiName').value;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const work = document.getElementById('multiWork').value;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const status = document.getElementById('multiStatus').value;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const checker = document.getElementById('multiChecker').value;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// 全角数字と記号を半角に変換</p>
+<p class="p1"><span class="Apple-converted-space">        </span>cutsInput = cutsInput</p>
+<p class="p1"><span class="Apple-converted-space">          </span>.replace(/[０-９]/g, c =&gt; String.fromCharCode(c.charCodeAt(0) - 0xFEE0))</p>
+<p class="p1"><span class="Apple-converted-space">          </span>.replace(/[－〜～~]/g, '-');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// 1. 空白・カンマ区切りで分割</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let tokens = cutsInput.split(/[\s,、，]+/).filter(Boolean);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let cutNumbers = [];</p>
+<p class="p1"><span class="Apple-converted-space">        </span>tokens.forEach(token =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>// 2. 不要な文字(アルファベットや記号)除去。ただし数字, - は残す</p>
+<p class="p1"><span class="Apple-converted-space">          </span>token = token.replace(/[^\d\-]/g, '');</p>
+<p class="p1"><span class="Apple-converted-space">          </span>// 3. 範囲展開</p>
+<p class="p1"><span class="Apple-converted-space">          </span>// - で範囲指定</p>
+<p class="p1"><span class="Apple-converted-space">          </span>let rangeMatch = token.match(/^(\d+)\-(\d+)$/);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (rangeMatch) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>let start = parseInt(rangeMatch[1], 10);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>let end = parseInt(rangeMatch[2], 10);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!isNaN(start) &amp;&amp; !isNaN(end) &amp;&amp; end &gt;= start) {</p>
+<p class="p1"><span class="Apple-converted-space">              </span>for (let i = start; i &lt;= end; ++i) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>cutNumbers.push(String(i));</p>
+<p class="p1"><span class="Apple-converted-space">              </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">          </span>} else if (/^\d+$/.test(token)) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>// 単独数字</p>
+<p class="p1"><span class="Apple-converted-space">            </span>cutNumbers.push(token.replace(/^0+/, '') || '0'); // 0埋めは除去</p>
+<p class="p1"><span class="Apple-converted-space">          </span>}</p>
+<p class="p1"><span class="Apple-converted-space">          </span>// それ以外は無視</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (cutNumbers.length === 0) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>alert('カットNoの形式が正しくありません');</p>
+<p class="p1"><span class="Apple-converted-space">          </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// 4. カンマ区切りにして渡す</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const cuts = cutNumbers.join(',');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>google.script.run</p>
+<p class="p1"><span class="Apple-converted-space">          </span>.withSuccessHandler(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>alert('登録しました！');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('multiCuts').value = '';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>loadData(); // 登録完了後に再読み込み</p>
+<p class="p1"><span class="Apple-converted-space">          </span>})</p>
+<p class="p1"><span class="Apple-converted-space">          </span>.addMultiCutsByPerson(project, cuts, work, name, status, checker);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>function fillCheckerDropdown(list) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const sel = document.getElementById('multiChecker');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>sel.innerHTML = '&lt;option value=""&gt;（未指定）&lt;/option&gt;' + list.map(c =&gt; `&lt;option&gt;${c}&lt;/option&gt;`).join('');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>function loadData() {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('table').style.display = 'block';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('projectTable').style.display = 'none';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('table').innerHTML = '&lt;p&gt;読み込み中…&lt;/p&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const statusFilter = document.getElementById('status').value;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const projectFilter = document.getElementById('projectFilter').value;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const memberFilter = document.getElementById('memberFilter').value;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>google.script.run.withSuccessHandler(data =&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>renderTable(data, statusFilter, projectFilter, memberFilter)</p>
+<p class="p1"><span class="Apple-converted-space">        </span>).getAllData();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>function makeSelect(index, current) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let s = `&lt;select onchange="changeStatus(${index}, this.value)"&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>STATUS_OPTIONS.forEach(opt =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const sel = (opt === current) ? 'selected' : '';</p>
+<p class="p1"><span class="Apple-converted-space">          </span>s += `&lt;option ${sel}&gt;${opt}&lt;/option&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p1"><span class="Apple-converted-space">        </span>s += '&lt;/select&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return s;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>function changeStatus(index, newStatus) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>google.script.run.updateStatus(index, newStatus)</p>
+<p class="p1"><span class="Apple-converted-space">          </span>.withSuccessHandler(loadData);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>function makeStatusSelectFilter(project, cutNo, name, current) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let s = `&lt;select onchange="updateStatusInFilter('${project}', '${cutNo}', '${name}', this.value)"&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>STATUS_OPTIONS.forEach(opt =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const sel = (opt === current) ? 'selected' : '';</p>
+<p class="p1"><span class="Apple-converted-space">          </span>s += `&lt;option ${sel}&gt;${opt}&lt;/option&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p1"><span class="Apple-converted-space">        </span>s += '&lt;/select&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return s;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>function updateStatusInFilter(project, cutNo, name, newStatus) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>console.log('updateStatusInFilter 呼び出し:', project, cutNo, name, newStatus);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (newStatus === "2原対応") {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const nextAssignee = prompt("2原担当者の名前を入力してください：");</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (nextAssignee) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const currentRow = findTargetRows(project, cutNo)[0];</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const checkerSel = currentRow?.querySelectorAll('select');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const currentChecker = checkerSel ? checkerSel[checkerSel.length - 1]?.value || '' : '';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>google.script.run</p>
+<p class="p1"><span class="Apple-converted-space">              </span>.withSuccessHandler(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>alert(`「${nextAssignee}」さんに2原作業を追加しました！`);</p>
+<p class="p1"><span class="Apple-converted-space">              </span>})</p>
+<p class="p1"><span class="Apple-converted-space">              </span>.withFailureHandler(err =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>console.error('❌ 2原担当追加エラー:', err);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>alert('2原担当者の追加に失敗しました');</p>
+<p class="p1"><span class="Apple-converted-space">              </span>})</p>
+<p class="p1"><span class="Apple-converted-space">              </span>.addSecondaryTask(project, cutNo, nextAssignee, true, currentChecker);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>alert("2原担当者が指定されませんでした。");</p>
+<p class="p1"><span class="Apple-converted-space">          </span>}</p>
+<p class="p1"><span class="Apple-converted-space">          </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>google.script.run</p>
+<p class="p1"><span class="Apple-converted-space">          </span>.withSuccessHandler(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>console.log('✅ ステータス更新成功 (filter view)');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const rows = findTargetRows(project, cutNo);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>rows.forEach(row =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">              </span>const selects = row.querySelectorAll('select');</p>
+<p class="p1"><span class="Apple-converted-space">              </span>const statusSel = Array.from(selects).find(sel =&gt; STATUS_OPTIONS.includes(sel.value));</p>
+<p class="p1"><span class="Apple-converted-space">              </span>if (statusSel) statusSel.value = newStatus;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>recolorRow(row);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">          </span>})</p>
+<p class="p1"><span class="Apple-converted-space">          </span>.withFailureHandler(err =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>console.error('❌ ステータス更新エラー (filter view):', err);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>alert('ステータスの更新に失敗しました');</p>
+<p class="p1"><span class="Apple-converted-space">          </span>})</p>
+<p class="p1"><span class="Apple-converted-space">          </span>.updateStatusByRow(project, cutNo, name, newStatus, true);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>function makeWorkSelect(project, cutNo, name, current) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let s = `&lt;select onchange="updateWork('${project}', '${cutNo}', '${name}', this.value)"&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>WORK_OPTIONS.forEach(opt =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const sel = (opt === current) ? 'selected' : '';</p>
+<p class="p1"><span class="Apple-converted-space">          </span>s += `&lt;option ${sel}&gt;${opt}&lt;/option&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p1"><span class="Apple-converted-space">        </span>s += '&lt;/select&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return s;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// ===== 作業内容の更新 =====</p>
+<p class="p1"><span class="Apple-converted-space">      </span>function updateWork(project, cutNo, name, newWork) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>console.log('updateWork 呼び出し:', project, cutNo, name, newWork);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// 変更前の値を取得</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const rows = findTargetRows(project, cutNo);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let oldWork = '';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (rows.length &gt; 0) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const selects = rows[0].querySelectorAll('select');</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (selects.length &gt; 0) oldWork = selects[0].value || '';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>saveLastChange(project, cutNo, name, 'work', oldWork, newWork);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>google.script.run</p>
+<p class="p1"><span class="Apple-converted-space">          </span>.withSuccessHandler(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>console.log('✅ 作業内容更新成功');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>rows.forEach(row =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">              </span>const selects = row.querySelectorAll('select');</p>
+<p class="p1"><span class="Apple-converted-space">              </span>if (selects[0]) selects[0].value = newWork;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>recolorRow(row);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">          </span>})</p>
+<p class="p1"><span class="Apple-converted-space">          </span>.withFailureHandler(err =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>console.error('❌ 作業内容更新エラー:', err);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>alert('作業内容の更新に失敗しました');</p>
+<p class="p1"><span class="Apple-converted-space">          </span>})</p>
+<p class="p1"><span class="Apple-converted-space">          </span>.updateWorkByRow(project, cutNo, name, newWork, true);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>function makeDateInput(project, cutNo, name, currentDate, type) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const val = (currentDate &amp;&amp; !isNaN(new Date(currentDate))) ? new Date(currentDate).toISOString().split('T')[0] : '';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (type === 'up') {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>return `&lt;input type="date" value="${val}" onchange="updateUpDate('${project}', '${cutNo}', '${name}', this.value)"&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>} else if (type === 'due') {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>return `&lt;input type="date" value="${val}" onchange="updateDueDate('${project}', '${cutNo}', '${name}', this.value)"&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return '';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>function updateUpDate(project, cutNo, name, newDate) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>console.log("UP予定日更新呼び出し:", project, cutNo, name, newDate);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (!newDate) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>console.warn("UP予定日が空です。更新をスキップします。");</p>
+<p class="p1"><span class="Apple-converted-space">          </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>google.script.run</p>
+<p class="p1"><span class="Apple-converted-space">          </span>.withSuccessHandler(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>console.log(`✅ UP予定日更新成功: ${project} ${cutNo} ${name} -&gt; ${newDate}`);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>// 🔹 この行だけ更新</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const rows = document.querySelectorAll('tr');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>rows.forEach(row =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">              </span>if (row.innerText.includes(project) &amp;&amp; row.innerText.includes(cutNo) &amp;&amp; row.innerText.includes(name)) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const inputs = row.querySelectorAll('input[type="date"]');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (inputs[0]) inputs[0].value = newDate;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>row.style.background = getColor(</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>row.querySelector('select')?.value || '',</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>newDate,</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>inputs[1]?.value || ''</p>
+<p class="p1"><span class="Apple-converted-space">                </span>);</p>
+<p class="p1"><span class="Apple-converted-space">              </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">          </span>})</p>
+<p class="p1"><span class="Apple-converted-space">          </span>.withFailureHandler(err =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>console.error("❌ UP予定日更新エラー:", err);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>alert("UP予定日の更新に失敗しました。");</p>
+<p class="p1"><span class="Apple-converted-space">          </span>})</p>
+<p class="p1"><span class="Apple-converted-space">          </span>.updateUpDateByRow(project, cutNo, name, newDate, true);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>function updateDueDate(project, cutNo, name, newDate) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>console.log("締切日更新呼び出し:", project, cutNo, name, newDate);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (!newDate) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>console.warn("締切日が空です。更新をスキップします。");</p>
+<p class="p1"><span class="Apple-converted-space">          </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>google.script.run</p>
+<p class="p1"><span class="Apple-converted-space">          </span>.withSuccessHandler(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>console.log(`✅ 締切日更新成功: ${project} ${cutNo} ${name} -&gt; ${newDate}`);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Use main table rows for update</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const rows = Array.from(document.querySelectorAll('#table tr')).filter(row =&gt; row.innerText.includes(project) &amp;&amp; row.innerText.includes(cutNo));</p>
+<p class="p1"><span class="Apple-converted-space">            </span>rows.forEach(row =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">              </span>const inputs = row.querySelectorAll('input[type="date"]');</p>
+<p class="p1"><span class="Apple-converted-space">              </span>if (inputs[1]) inputs[1].value = newDate;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>recolorRow(row);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">          </span>})</p>
+<p class="p1"><span class="Apple-converted-space">          </span>.withFailureHandler(err =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>console.error("❌ 締切日更新エラー:", err);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>alert("締切日の更新に失敗しました。");</p>
+<p class="p1"><span class="Apple-converted-space">          </span>})</p>
+<p class="p1"><span class="Apple-converted-space">          </span>.updateDueDateByRow(project, cutNo, name, newDate, true);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1">// 🌈 案件ごとに自動で背景色を割り当てる</p>
+<p class="p1">const COLOR_PALETTE = [</p>
+<p class="p1"><span class="Apple-converted-space">  </span>'#fde2e4', '#e2f0cb', '#cfe0e8', '#f9e79f', '#f6c1c1',</p>
+<p class="p1"><span class="Apple-converted-space">  </span>'#c4e3cb', '#fbe5c8', '#d5e8f6', '#e8daef', '#d0f0fd'</p>
+<p class="p1">];</p>
+<p class="p1">const projectColorMap = {};</p>
+<p class="p2"><br></p>
+<p class="p1">function getProjectColor(projectName) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (!projectName) return 'white';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (!projectColorMap[projectName]) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const nextIndex = Object.keys(projectColorMap).length % COLOR_PALETTE.length;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>projectColorMap[projectName] = COLOR_PALETTE[nextIndex];</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return projectColorMap[projectName];</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">// 🌸 メンバーごとの色（全員グレーで統一）</p>
+<p class="p1">function getMemberColor(name) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return "#f0f0f0"; // 全員グレーで統一</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function getColor(status, upDate, dueDate) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>function parseDate(d) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (!d) return null;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// 文字列→Dateに変換（日本式対応）</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (typeof d === 'string') {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const normalized = d.replace(/-/g, '/'); // YYYY-MM-DD → YYYY/MM/DD</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const dt = new Date(normalized);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return isNaN(dt) ? null : dt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>return new Date(d);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const today = new Date();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const due = parseDate(dueDate);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const up = parseDate(upDate);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>let baseColor;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>switch(status) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>case '素材待ち': baseColor = '#ffe6e6'; break;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>case '作業前': baseColor = '#fff2cc'; break;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>case '作業中': baseColor = '#ffff99'; break;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>case 'チェック待ち': baseColor = '#c9daf8'; break;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>case 'チェックOK': baseColor = '#c9daf8'; break;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>case 'リテイク': baseColor = '#f8d7da'; break;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>case '2原対応': baseColor = '#d9ead3'; break;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>case '作業不要': baseColor = '#fce5cd'; break;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>case '提出済み': baseColor = '#b6d7a8'; break;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>case 'LO提出済み': baseColor = '#d0e0ff'; break;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>case '完了': baseColor = '#d3d3d3'; break;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>default: baseColor = 'white'; break;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// 🔸 期限差を計算</p>
+<p class="p1"><span class="Apple-converted-space">  </span>function getDiffDays(date) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>return (date - today) / (1000 * 60 * 60 * 24);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// 🔸 締切が優先</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (due) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const diff = getDiffDays(due);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (diff &lt; 0) return '#f8b7b7'; // 過ぎてる（赤）</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (diff &lt;= 3) return '#fff3cd'; // 3日以内（黄）</p>
+<p class="p1"><span class="Apple-converted-space">  </span>} else if (up) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const diffUp = getDiffDays(up);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (diffUp &lt; 0) return '#f8b7b7';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (diffUp &lt;= 3) return '#fff3cd';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>return baseColor;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>function showSummary() {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>google.script.run.withSuccessHandler(renderSummary).getMemberSummary();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>function renderSummary(summary) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let html = '&lt;h3&gt;作業者別 手持ち状況&lt;/h3&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>html += '&lt;table border="1" cellspacing="0" style="width:100%; text-align:center;"&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>html += '&lt;tr style="background:#ffe4f0;"&gt;&lt;th&gt;名前&lt;/th&gt;&lt;th&gt;手持ち数&lt;/th&gt;&lt;th&gt;作業中&lt;/th&gt;&lt;th&gt;チェック待ち&lt;/th&gt;&lt;th&gt;チェックOK&lt;/th&gt;&lt;th&gt;リテイク&lt;/th&gt;&lt;th&gt;2原対応&lt;/th&gt;&lt;th&gt;戻し待ち&lt;/th&gt;&lt;th&gt;提出済み&lt;/th&gt;&lt;th&gt;完了&lt;/th&gt;&lt;/tr&gt;';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Use member order from the dropdown</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const memberOrder = Array.from(document.getElementById('multiName').options).map(o =&gt; o.text);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>memberOrder.forEach((name, i) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (!(name in summary)) return;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const s = summary[name];</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const excludeStatuses = ['提出済み', '完了', '戻し待ち'];</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const total = Object.entries(s)</p>
+<p class="p1"><span class="Apple-converted-space">            </span>.filter(([status, count]) =&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>!excludeStatuses.includes(status) &amp;&amp;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>status !== 'total' &amp;&amp;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>status !== 'LO提出済み'</p>
+<p class="p1"><span class="Apple-converted-space">            </span>)</p>
+<p class="p1"><span class="Apple-converted-space">            </span>.reduce((sum, [, count]) =&gt; sum + (count || 0), 0);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>// Alternate row background color for even/odd rows (slightly darker gray)</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const rowBg = i % 2 === 0 ? '#ffffff' : '#f0f0f0';</p>
+<p class="p1"><span class="Apple-converted-space">          </span>html += `&lt;tr style="background:${rowBg}"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;button class="cute-summary-button" onclick="showMemberCuts('${name}')"&gt;${name}&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;td&gt;${total}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;td&gt;${s['作業中'] || 0}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;td&gt;${s['チェック待ち'] || 0}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;td&gt;${s['チェックOK'] || 0}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;td&gt;${s['リテイク'] || 0}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;td&gt;${s['2原対応'] || 0}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;td&gt;${s['戻し待ち'] || 0}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;td&gt;${s['提出済み'] || 0}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;td&gt;${s['完了'] || 0}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/tr&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>html += '&lt;/table&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('table').innerHTML = html;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>function showAllMemberTables() {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>google.script.run.withSuccessHandler(renderAllMemberTables).getAllMemberCutsGrouped();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1">// ===== 案件・カットごとの全データ表（ステータス＋案件フィルター＋担当者フィルター対応） =====</p>
+<p class="p1">function renderTable(data, statusFilter = '', projectFilter = '', memberFilter = '') {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (!data || data.length === 0) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('table').innerHTML = '&lt;p&gt;データがありません。&lt;/p&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// フィルタ処理（案件＋ステータス＋担当者）</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let filtered = data;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (statusFilter) filtered = filtered.filter(r =&gt; r['ステータス'] === statusFilter);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (projectFilter) filtered = filtered.filter(r =&gt; r['案件名'] === projectFilter);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (memberFilter) filtered = filtered.filter(r =&gt; r['担当者'] === memberFilter);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>let html = '&lt;h3&gt;案件・カットごとの全データ表&lt;/h3&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (statusFilter || projectFilter || memberFilter) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let filterText = [];</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (statusFilter) filterText.push(`ステータス: ${statusFilter}`);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (projectFilter) filterText.push(`案件: ${projectFilter}`);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (memberFilter) filterText.push(`担当者: ${memberFilter}`);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>html += `&lt;p style="font-size:13px; color:#666;"&gt;（現在のフィルター：${filterText.join(' / ')}）&lt;/p&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>html += '&lt;table border="1" cellspacing="0" style="width:100%; text-align:center; font-size:13px;"&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>html += '&lt;tr style="background:#ffe4f0;"&gt;' +</p>
+<p class="p1"><span class="Apple-converted-space">          </span>'&lt;th&gt;✅&lt;/th&gt;' +</p>
+<p class="p1"><span class="Apple-converted-space">          </span>'&lt;th&gt;案件名&lt;/th&gt;&lt;th&gt;カットNo&lt;/th&gt;&lt;th&gt;担当者&lt;/th&gt;&lt;th&gt;作業内容&lt;/th&gt;' +</p>
+<p class="p1"><span class="Apple-converted-space">          </span>'&lt;th&gt;ステータス&lt;/th&gt;&lt;th&gt;チェック者&lt;/th&gt;&lt;th&gt;UP予定日&lt;/th&gt;&lt;th&gt;締切日&lt;/th&gt;' +</p>
+<p class="p1"><span class="Apple-converted-space">          </span>'&lt;th&gt;備考&lt;/th&gt;' +</p>
+<p class="p1"><span class="Apple-converted-space">          </span>'&lt;/tr&gt;';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (filtered.length === 0) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>html += `&lt;tr&gt;&lt;td colspan="10"&gt;該当するデータがありません。&lt;/td&gt;&lt;/tr&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>filtered.forEach(r =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const project = r['案件名'] || '';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const cutNo = r['カットNo'] || '';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const name = r['担当者'] || r['名前'] || '';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const work = r['作業内容'] || '';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const status = r['ステータス'] || '';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const checker = r['チェック者'] || '';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const upDate = r['UP予定日'] || '';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const dueDate = r['締切日'] || '';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const note = r['備考'] || '';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const shortNote = note.length &gt; 10 ? note.substring(0, 10) + '…' : note;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const projColor = getProjectColor(project);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// ステータスセル用の色（締切日やUP予定日を考慮せず、ベース色のみ）</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const statusBaseColor = getColor(status, '', '');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const projCell = decorateProject(project, r['案件アイコン']);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// 締切セル用の色ロジック（締切日セルのみ色分け）</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let dueCellColor = 'white';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let dueBlinkClass = '';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (dueDate) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const today = new Date();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const diff = (new Date(dueDate.replace(/-/g, '/')) - today) / (1000 * 60 * 60 * 24);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (diff &lt; 0) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>dueCellColor = '#f8b7b7'; // 締切過ぎ → 赤</p>
+<p class="p1"><span class="Apple-converted-space">        </span>dueBlinkClass = 'blink-deadline';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>else if (diff &lt;= 3) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>dueCellColor = '#fff3cd'; // 3日以内 → 黄色</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>html += `&lt;tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;td&gt;&lt;input type="checkbox" class="rowCheck" data-project="${project}" data-cut="${cutNo}" data-name="${name}"&gt;&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;td style="background:${projColor}"&gt;${projCell}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;td&gt;${cutNo}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;select onchange="updateAssigneeDropdown('${project}', '${cutNo}', '${name}', this.value)"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>${MEMBER_OPTIONS.map(opt =&gt; `&lt;option ${opt === name ? 'selected' : ''}&gt;${opt}&lt;/option&gt;`).join('')}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;td&gt;${makeWorkSelect(project, cutNo, name, work)}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;td style="background:${statusBaseColor}"&gt;${makeStatusSelectFull(project, cutNo, name, status)}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;td&gt;${makeCheckerSelect(project, cutNo, name, checker)}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;td&gt;${makeDateInput(project, cutNo, name, upDate, 'up')}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;td class="${dueBlinkClass}" style="background:${dueCellColor}"&gt;${makeDateInput(project, cutNo, name, dueDate, 'due')}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;td title="${note}"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;input type="text"</p>
+<p class="p1"><span class="Apple-converted-space">          </span>title="${note || ''}"</p>
+<p class="p1"><span class="Apple-converted-space">          </span>value="${(note || '').length &gt; 20 ? (note.slice(0, 20) + '…') : (note || '')}"</p>
+<p class="p1"><span class="Apple-converted-space">          </span>style="width:95%;font-size:12px;"</p>
+<p class="p1"><span class="Apple-converted-space">          </span>onfocus="if(this.value==='${(note || '').slice(0, 20) + ((note || '').length &gt; 20 ? '…' : '')}') this.value='${(note || '').replace(/\"/g, '&amp;quot;')}'"</p>
+<p class="p1"><span class="Apple-converted-space">          </span>onblur="updateNote('${project}', '${cutNo}', '${name}', this.value)"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/tr&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>html += '&lt;/table&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>html += '&lt;div style="margin-top:10px;"&gt;' +</p>
+<p class="p1"><span class="Apple-converted-space">          </span>'&lt;button onclick="deleteSelectedRows()"&gt;🗑️ 選択行を削除&lt;/button&gt;' +</p>
+<p class="p1"><span class="Apple-converted-space">          </span>'&lt;/div&gt;';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('table').innerHTML = html;</p>
+<p class="p1">}</p>
+<p class="p1">// 備考の更新</p>
+<p class="p1">function updateNote(project, cutNo, name, note) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>google.script.run</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.withSuccessHandler(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>console.log(`✅ 備考更新: ${project} ${cutNo} ${name}`);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>// 再描画なしでローカル反映</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const rows = findTargetRows(project, cutNo);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>rows.forEach(row =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const input = row.querySelector('input[type="text"]');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (input) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>input.value = note;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>input.title = note; // ←これで次回再読込でも維持される</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>});</p>
+<p class="p1"><span class="Apple-converted-space">    </span>})</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.updateNoteByRow(project, cutNo, name, note);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1">// 🩵 チェック一覧表示用</p>
+<p class="p1">const CHECK_STATUS_OPTIONS = ["チェック待ち", "チェックOK", "中山チェック待ち","マイケルチェック待ち", "リテイク"];</p>
+<p class="p2"><br></p>
+<p class="p1">function showCheckList() {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>google.script.run</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.withSuccessHandler(renderCheckList)</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.getCheckList();</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function renderCheckList(data) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let html = `</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div style="display:flex; justify-content:space-between; align-items:center;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;h2&gt;チェック一覧&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button onclick="refreshCheckList()" style="</p>
+<p class="p1"><span class="Apple-converted-space">        </span>background:linear-gradient(135deg,#ffd6e8,#ffc1d9);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>border:none;border-radius:16px;padding:6px 14px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>font-weight:bold;cursor:pointer;transition:all 0.2s ease;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>"&gt;🔄 変更して更新&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>for (const checker in data) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// 🔹 締切日が早い順にソート</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const sortedList = data[checker].slice().sort((a, b) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const da = new Date(a['締切日'] || '2100-01-01');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const db = new Date(b['締切日'] || '2100-01-01');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return da - db;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>html += `&lt;h3 style="margin-top:1.2em; background:#f9f2ff; padding:6px;"&gt;${checker}&lt;/h3&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>html += '&lt;table border="1" cellspacing="0" style="width:100%; text-align:center; font-size:13px; margin-bottom:10px;"&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>html += '&lt;tr style="background:#ffe4f0;"&gt;&lt;th&gt;案件名&lt;/th&gt;&lt;th&gt;カットNo&lt;/th&gt;&lt;th&gt;担当者&lt;/th&gt;&lt;th&gt;作業内容&lt;/th&gt;&lt;th&gt;ステータス&lt;/th&gt;&lt;th&gt;締切日&lt;/th&gt;&lt;/tr&gt;';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>let lastProject = '';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>sortedList.forEach(r =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const proj = r['案件名'] || '';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (lastProject &amp;&amp; lastProject !== proj) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>html += `&lt;tr&gt;&lt;td colspan="6" style="height:10px; background:#fff;"&gt;&lt;/td&gt;&lt;/tr&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>lastProject = proj;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const projCell = decorateProject(r['案件名'], r['案件アイコン']);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const dueDate = r['締切日'] || '';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const workType = r['作業内容'] || '';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const status = r['ステータス'] || '';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// ステータスセルの色（ベース色のみ）</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const statusBaseColor = getColor(status, '', '');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// 締切日セルの色分け</p>
+<p class="p1"><span class="Apple-converted-space">      </span>let dueCellColor = 'white';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>let dueBlinkClass = '';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (dueDate) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const today = new Date();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const diff = (new Date(dueDate.replace(/-/g, '/')) - today) / (1000 * 60 * 60 * 24);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (diff &lt; 0) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>dueCellColor = '#f8b7b7';</p>
+<p class="p1"><span class="Apple-converted-space">          </span>dueBlinkClass = 'blink-deadline';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>} else if (diff &lt;= 3) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>dueCellColor = '#fff3cd';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>html += `&lt;tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;td&gt;${projCell}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;td&gt;${r['カットNo']}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;td&gt;${r['担当者']}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;td&gt;${workType}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;td style="background:${statusBaseColor}"&gt;${makeCheckSelect(r['案件名'], r['カットNo'], r['担当者'], status)}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;td class="${dueBlinkClass}" style="background:${dueCellColor}"&gt;${dueDate}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/tr&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>html += '&lt;/table&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('table').innerHTML = html;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function refreshCheckList() {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>google.script.run.withSuccessHandler(renderCheckList).getCheckList();</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function makeCheckSelect(project, cutNo, name, current) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let s = `&lt;select onchange="updateCheckStatus('${project}', '${cutNo}', '${name}', this.value)"&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>CHECK_STATUS_OPTIONS.forEach(opt =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const sel = (opt === current) ? 'selected' : '';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>s += `&lt;option ${sel}&gt;${opt}&lt;/option&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>s += '&lt;/select&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return s;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function updateCheckStatus(project, cutNo, name, newStatus) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let updatedStatus = newStatus;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let newChecker = '';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (newStatus === '中山チェック待ち') {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>updatedStatus = 'チェック待ち';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>newChecker = '中山';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>} else if (newStatus === 'マイケルチェック待ち') {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>updatedStatus = 'チェック待ち';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>newChecker = 'マイケル';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>google.script.run</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.withSuccessHandler(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>console.log('✅ ステータス更新完了（画面更新なし）');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const rows = findTargetRows(project, cutNo);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>let currentWork = '';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (rows.length &gt; 0) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// 作業内容セル（5列目にある想定）</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const workCell = rows[0].querySelector('td:nth-child(5) select');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (workCell) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>currentWork = workCell.value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>console.warn('⚠️ 作業内容セルが見つかりません');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (newStatus === 'チェックOK') {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (currentWork === 'LO') {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>console.log(`🔁 ${project} の LO作監 のステータスを作業前に変更`);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>google.script.run.updateSupervisorStatus(project, cutNo, 'LO作監', '作業前');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>} else if (currentWork === '原画') {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>console.log(`🔁 ${project} の 原画作監 のステータスを作業前に変更`);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>google.script.run.updateSupervisorStatus(project, cutNo, '原画作監', '作業前');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>console.log(`ℹ️ 作業内容が ${currentWork} のため監督更新はスキップ`);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>})</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.updateStatusAndChecker(project, cutNo, name, updatedStatus, newChecker);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>function renderAllMemberTables(grouped) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (!grouped) return;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let html = '&lt;h3&gt;全員の手持ち一覧&lt;/h3&gt;';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Use the order of the member dropdown</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const memberOrder = Array.from(document.getElementById('multiName').options).map(o =&gt; o.text);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>memberOrder.forEach(name =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (!(name in grouped)) return;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const list = grouped[name];</p>
+<p class="p1"><span class="Apple-converted-space">          </span>html += `&lt;h4 style="margin-top:1.2em; background:#f9f2ff; padding:6px;"&gt;${name} の手持ち一覧&lt;/h4&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>html += '&lt;table border="1" cellspacing="0" style="width:100%; text-align:center; margin-bottom:10px; font-size:13px;"&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">          </span>html += '&lt;tr style="background:#ffe4f0;"&gt;&lt;th&gt;案件名&lt;/th&gt;&lt;th&gt;カットNo&lt;/th&gt;&lt;th&gt;作業内容&lt;/th&gt;&lt;th&gt;ステータス&lt;/th&gt;&lt;th&gt;チェック者&lt;/th&gt;&lt;th&gt;UP予定日&lt;/th&gt;&lt;th&gt;締切日&lt;/th&gt;&lt;th&gt;備考&lt;/th&gt;&lt;/tr&gt;';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>let lastProject = '';</p>
+<p class="p1"><span class="Apple-converted-space">          </span>list.forEach(r =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (lastProject &amp;&amp; lastProject !== r['案件名']) {</p>
+<p class="p1"><span class="Apple-converted-space">              </span>html += `&lt;tr&gt;&lt;td colspan="8" style="height:10px; background:#fff;"&gt;&lt;/td&gt;&lt;/tr&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>lastProject = r['案件名'];</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const projCell = decorateProject(r['案件名'], r['案件アイコン']);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const projColor = getProjectColor(r['案件名']);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>// ステータスセルの色はベース色のみ</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const statusBaseColor = getColor(r['ステータス'], '', '');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>// 締切日セルの色分け</p>
+<p class="p1"><span class="Apple-converted-space">            </span>let dueCellColor = 'white';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>let dueBlinkClass = '';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const dueDate = r['締切日'] || '';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (dueDate) {</p>
+<p class="p1"><span class="Apple-converted-space">              </span>const today = new Date();</p>
+<p class="p1"><span class="Apple-converted-space">              </span>const diff = (new Date(dueDate.replace(/-/g, '/')) - today) / (1000 * 60 * 60 * 24);</p>
+<p class="p1"><span class="Apple-converted-space">              </span>if (diff &lt; 0) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>dueCellColor = '#f8b7b7';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>dueBlinkClass = 'blink-deadline';</p>
+<p class="p1"><span class="Apple-converted-space">              </span>}</p>
+<p class="p1"><span class="Apple-converted-space">              </span>else if (diff &lt;= 3) dueCellColor = '#fff3cd';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const note = r['備考'] || '';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const shortNote = note.length &gt; 10 ? note.substring(0, 10) + '…' : note;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>html += `&lt;tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;td style="background:${projColor}"&gt;${projCell}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;td&gt;${r['カットNo']}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;td&gt;${makeWorkSelect(r['案件名'], r['カットNo'], name, r['作業内容'] || '')}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;td style="background:${statusBaseColor}"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>${makeStatusSelectFull(r['案件名'], r['カットNo'], name, r['ステータス'])}</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;td&gt;${makeCheckerSelect(r['案件名'], r['カットNo'], name, r['チェック者'] || '')}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;td&gt;${makeDateInput(r['案件名'], r['カットNo'], name, r['UP予定日'], 'up')}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;td class="${dueBlinkClass}" style="background:${dueCellColor}"&gt;${makeDateInput(r['案件名'], r['カットNo'], name, r['締切日'], 'due')}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;td title="${note}"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;input type="text"</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>title="${r['備考'] || ''}"</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>value="${(r['備考'] || '').length &gt; 20 ? (r['備考'].slice(0, 20) + '…') : (r['備考'] || '')}"</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>style="width:95%;font-size:12px;"</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>onfocus="if(this.value==='${(r['備考'] || '').slice(0, 20) + ((r['備考'] || '').length &gt; 20 ? '…' : '')}') this.value='${(r['備考'] || '').replace(/\"/g, '&amp;quot;')}'"</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>onblur="updateNote('${r['案件名']}', '${r['カットNo']}', '${name}', this.value)"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/tr&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>html += '&lt;/table&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('table').innerHTML = html;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>function showMemberCuts(name) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// 🌼 まず全部リセット</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.querySelectorAll('.tab-button').forEach(btn =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>btn.style.filter = 'brightness(100%)';</p>
+<p class="p1"><span class="Apple-converted-space">          </span>btn.style.border = 'none';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// 🌿 押された人だけ少し濃く（明度ダウン）</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const activeBtn = document.getElementById(`tab-${name}`);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (activeBtn) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>activeBtn.style.filter = 'brightness(90%)';</p>
+<p class="p1"><span class="Apple-converted-space">          </span>activeBtn.style.border = '2px solid rgba(0,0,0,0.1)';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>google.script.run.withSuccessHandler(list =&gt; renderMemberCuts(name, list)).getMemberCuts(name);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>function renderMemberCuts(name, list) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (!list || list.length === 0) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>document.getElementById('table').innerHTML = `&lt;p&gt;${name} の手持ちはありません。&lt;/p&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>let html = `&lt;h3&gt;${name} の手持ち一覧&lt;/h3&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>html += '&lt;button onclick="showSummary()"&gt;← 一覧に戻る&lt;/button&gt;&lt;br&gt;&lt;br&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>html += '&lt;table border="1" cellspacing="0" style="width:100%; text-align:center;"&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>html += '&lt;tr style="background:#ffe4f0;"&gt;&lt;th&gt;案件名&lt;/th&gt;&lt;th&gt;カットNo&lt;/th&gt;&lt;th&gt;作業内容&lt;/th&gt;&lt;th&gt;ステータス&lt;/th&gt;&lt;th&gt;チェック者&lt;/th&gt;&lt;th&gt;UP予定日&lt;/th&gt;&lt;th&gt;締切日&lt;/th&gt;&lt;th&gt;備考&lt;/th&gt;&lt;/tr&gt;';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>let lastProject = '';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>list.forEach(r =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (lastProject &amp;&amp; lastProject !== r['案件名']) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>html += `&lt;tr&gt;&lt;td colspan="8" style="height:10px; background:#fff;"&gt;&lt;/td&gt;&lt;/tr&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>}</p>
+<p class="p1"><span class="Apple-converted-space">          </span>lastProject = r['案件名'];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>const projCell = decorateProject(r['案件名'], r['案件アイコン']);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const projColor = getProjectColor(r['案件名']);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>// ステータスセルの色はベース色のみ</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const statusBaseColor = getColor(r['ステータス'], '', '');</p>
+<p class="p1"><span class="Apple-converted-space">          </span>// 締切日セルの色分け</p>
+<p class="p1"><span class="Apple-converted-space">          </span>let dueCellColor = 'white';</p>
+<p class="p1"><span class="Apple-converted-space">          </span>let dueBlinkClass = '';</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const dueDate = r['締切日'] || '';</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (dueDate) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const today = new Date();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const diff = (new Date(dueDate.replace(/-/g, '/')) - today) / (1000 * 60 * 60 * 24);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (diff &lt; 0) {</p>
+<p class="p1"><span class="Apple-converted-space">              </span>dueCellColor = '#f8b7b7';</p>
+<p class="p1"><span class="Apple-converted-space">              </span>dueBlinkClass = 'blink-deadline';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>else if (diff &lt;= 3) dueCellColor = '#fff3cd';</p>
+<p class="p1"><span class="Apple-converted-space">          </span>}</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const note = r['備考'] || '';</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const shortNote = note.length &gt; 10 ? note.substring(0, 10) + '…' : note;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>html += `&lt;tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;td style="background:${projColor}"&gt;${projCell}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;td&gt;${r['カットNo']}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;td&gt;${makeWorkSelect(r['案件名'], r['カットNo'], name, r['作業内容'] || '')}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;td style="background:${statusBaseColor}"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>${makeStatusSelectFull(r['案件名'], r['カットNo'], name, r['ステータス'])}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;td&gt;${makeCheckerSelect(r['案件名'], r['カットNo'], name, r['チェック者'] || '')}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;td&gt;${makeDateInput(r['案件名'], r['カットNo'], name, r['UP予定日'], 'up')}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;td class="${dueBlinkClass}" style="background:${dueCellColor}"&gt;${makeDateInput(r['案件名'], r['カットNo'], name, r['締切日'], 'due')}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;td title="${note}"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;input type="text"</p>
+<p class="p1"><span class="Apple-converted-space">              </span>title="${r['備考'] || ''}"</p>
+<p class="p1"><span class="Apple-converted-space">              </span>value="${(r['備考'] || '').length &gt; 20 ? (r['備考'].slice(0, 20) + '…') : (r['備考'] || '')}"</p>
+<p class="p1"><span class="Apple-converted-space">              </span>style="width:95%;font-size:12px;"</p>
+<p class="p1"><span class="Apple-converted-space">              </span>onfocus="if(this.value==='${(r['備考'] || '').slice(0, 20) + ((r['備考'] || '').length &gt; 20 ? '…' : '')}') this.value='${(r['備考'] || '').replace(/\"/g, '&amp;quot;')}'"</p>
+<p class="p1"><span class="Apple-converted-space">              </span>onblur="updateNote('${r['案件名']}', '${r['カットNo']}', '${name}', this.value)"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/tr&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>html += '&lt;/table&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('table').innerHTML = html;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>function makeStatusSelectFull(project, cutNo, name, current) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let s = `&lt;select onchange="updateStatusInMember('${project}', '${cutNo}', '${name}', this.value)"&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>STATUS_OPTIONS.forEach(opt =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const sel = (opt === current) ? 'selected' : '';</p>
+<p class="p1"><span class="Apple-converted-space">          </span>s += `&lt;option ${sel}&gt;${opt}&lt;/option&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p1"><span class="Apple-converted-space">        </span>s += '&lt;/select&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return s;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// ===== ステータスの更新 =====</p>
+<p class="p1">function updateStatusInMember(project, cutNo, name, newStatus) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>console.log('updateStatus 呼び出し:', project, cutNo, name, newStatus);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// 変更前の値を取得</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const rows = findTargetRows(project, cutNo);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let oldStatus = '';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (rows.length &gt; 0) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const selects = rows[0].querySelectorAll('select');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const statusSel = Array.from(selects).find(sel =&gt; STATUS_OPTIONS.includes(sel.value));</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (statusSel) oldStatus = statusSel.value || '';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>saveLastChange(project, cutNo, name, 'status', oldStatus, newStatus);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (newStatus === "2原対応") {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const nextAssignee = prompt("2原担当者の名前を入力してください：");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (nextAssignee) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const currentRow = findTargetRows(project, cutNo)[0];</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const checkerSel = currentRow?.querySelectorAll('select');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const currentChecker = checkerSel ? checkerSel[checkerSel.length - 1]?.value || '' : '';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>google.script.run</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.withSuccessHandler(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>alert(`「${nextAssignee}」さんに2原作業を追加しました！`);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>})</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.withFailureHandler(err =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>console.error('❌ 2原担当追加エラー:', err);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>alert('2原担当者の追加に失敗しました');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>})</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.addSecondaryTask(project, cutNo, nextAssignee, true, currentChecker);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>alert("2原担当者が指定されませんでした。");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>google.script.run</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.withSuccessHandler(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>console.log('✅ ステータス更新成功');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const rows = findTargetRows(project, cutNo);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>rows.forEach(row =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const selects = row.querySelectorAll('select');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const statusSel = Array.from(selects).find(sel =&gt; STATUS_OPTIONS.includes(sel.value));</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (statusSel) statusSel.value = newStatus;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>recolorRow(row);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// ✅ チェックOK → 同案件の監督を作業前に変更</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const workSelects = rows[0]?.querySelectorAll('select');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const currentWork = workSelects?.[0]?.value || '';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (newStatus === 'チェックOK') {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (currentWork === 'LO') {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>console.log(`🔁 ${project} の LO作監 のステータスを作業前に変更`);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>google.script.run.updateSupervisorStatus(project, cutNo, 'LO作監', '作業前');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>} else if (currentWork === '原画') {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>console.log(`🔁 ${project} の 原画作監 のステータスを作業前に変更`);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>google.script.run.updateSupervisorStatus(project, cutNo, '原画作監', '作業前');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>})</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.withFailureHandler(err =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>console.error('❌ ステータス更新エラー:', err);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>alert('ステータスの更新に失敗しました');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>})</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.updateStatusByRow(project, cutNo, name, newStatus, true);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>function decorateProject(projectName, icon) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return icon ? `${icon} ${projectName}` : projectName;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>function showProjects() {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// 表を切り替える（projectTableはもう使わない）</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('table').style.display = 'block';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('projectTable').style.display = 'none';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('table').innerHTML = '&lt;p&gt;読み込み中…&lt;/p&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>google.script.run</p>
+<p class="p1"><span class="Apple-converted-space">          </span>.withSuccessHandler(renderProjectTable)</p>
+<p class="p1"><span class="Apple-converted-space">          </span>.getCutsByProjectGrouped();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// 唯一の renderProjectTable 定義</p>
+<p class="p1">function renderProjectTable(grouped) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (!grouped) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('projectTable').innerHTML = '&lt;p&gt;データがありません。&lt;/p&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>let html = '&lt;h3&gt;メイン案件進捗状況&lt;/h3&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>for (let project in grouped) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const cuts = grouped[project];</p>
+<p class="p1"><span class="Apple-converted-space">    </span>html += `&lt;h4 style="margin-top:1em; background:#f9f2ff; padding:6px;"&gt;${project}&lt;/h4&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>html += `</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;table border="1" cellspacing="0" style="width:100%; text-align:center; font-size:13px; margin-bottom:12px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;tr style="background:#ffe4f0;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;th&gt;カットNo&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;th&gt;LO原画&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;th&gt;2原&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;th&gt;LO作監&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;th&gt;原画作監&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;th&gt;作業中区分&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>`;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// 各カットを処理</p>
+<p class="p1"><span class="Apple-converted-space">    </span>for (let cut in cuts) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>// 🔸 同じカットの情報を配列化（オブジェクトでも対応）</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const sameCutList = Array.isArray(cuts[cut]) ? cuts[cut] : Object.values(cuts[cut]);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const activeStates = ["作業前", "作業中", "チェック待ち", "リテイク"];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// アクティブ行を優先して抽出</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const activeList = sameCutList.filter(c =&gt; activeStates.includes(c['ステータス']));</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// 表示対象を決定（アクティブがあればそれだけ、なければ全件）</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const displayList = activeList.length &gt; 0 ? activeList : sameCutList;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// 作業＋ステータス結合（例：LO作業中／LO作監素材待ち）</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const workStatusPairs = displayList</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.map(c =&gt; `${c['作業内容'] || ''}${c['ステータス'] || ''}`)</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.filter(Boolean)</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.join('／');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const active = workStatusPairs || (sameCutList[0]['作業中区分'] || '');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// 背景色：工程の種類でざっくり色分け</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const activeColor =</p>
+<p class="p1"><span class="Apple-converted-space">        </span>active.includes('LO') ? '#fff2cc' :</p>
+<p class="p1"><span class="Apple-converted-space">        </span>active.includes('原画') ? '#d9ead3' :</p>
+<p class="p1"><span class="Apple-converted-space">        </span>active.includes('作監') ? '#c9daf8' : 'white';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>html += `</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;tr style="background:${activeColor}"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;td&gt;${cut}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;td&gt;${sameCutList[0]['LO原画'] || ''}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;td&gt;${sameCutList[0]['2原'] || ''}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;td&gt;${sameCutList[0]['LO作監'] || ''}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;td&gt;${sameCutList[0]['原画作監'] || ''}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;td&gt;${active || ''}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>html += '&lt;/table&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('table').innerHTML = html;</p>
+<p class="p1">}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>// ==== ページ読み込み時 ====</p>
+<p class="p1"><span class="Apple-converted-space">      </span>window.onload = function() {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// 初期表示は全員の手持ち一覧</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('table').style.display = 'block';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('projectTable').style.display = 'none';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('table').innerHTML = '&lt;p&gt;読み込み中…&lt;/p&gt;';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>google.script.run.withSuccessHandler(fillMemberDropdown).getMemberList();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>google.script.run.withSuccessHandler(list =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>WORK_OPTIONS = list;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>fillWorkDropdown(list);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}).getWorkList();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>google.script.run.withSuccessHandler(fillProjectDropdown).getProjectListForDropdown();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// 案件フィルター用のドロップダウンを初期化</p>
+<p class="p1"><span class="Apple-converted-space">        </span>google.script.run.withSuccessHandler(list =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const projectSel = document.getElementById('projectFilter');</p>
+<p class="p1"><span class="Apple-converted-space">          </span>projectSel.innerHTML = '&lt;option value=""&gt;すべて&lt;/option&gt;' + list.map(p =&gt; `&lt;option&gt;${p}&lt;/option&gt;`).join('');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}).getProjectListForDropdown();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// 担当者フィルター用のドロップダウンを初期化</p>
+<p class="p1"><span class="Apple-converted-space">        </span>google.script.run.withSuccessHandler(list =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const memberSel = document.getElementById('memberFilter');</p>
+<p class="p1"><span class="Apple-converted-space">          </span>memberSel.innerHTML = '&lt;option value=""&gt;すべて&lt;/option&gt;' + list.map(m =&gt; `&lt;option&gt;${m}&lt;/option&gt;`).join('');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}).getMemberListForDropdown();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function fillProjectDropdown(list) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>// Store the list for custom dropdown usage</p>
+<p class="p1"><span class="Apple-converted-space">          </span>window._projectList = list || [];</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>google.script.run.withSuccessHandler(fillCheckerDropdown).getCheckerList();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>google.script.run.withSuccessHandler(renderAllMemberTables).getAllMemberCutsGrouped();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>checkDeadlineToday(); // 🔔 締切チェックしてボタン点滅</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// ✅ チェック者ボタンを描画</p>
+<p class="p1"><span class="Apple-converted-space">        </span>renderCheckerButtons();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>loadMonthlySummary();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>};</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// チェックボックス選択行取得・削除（全データ表用）</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function getCheckedRows() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return [...document.querySelectorAll('.rowCheck:checked')].map(cb =&gt; ({</p>
+<p class="p1"><span class="Apple-converted-space">        </span>project: cb.dataset.project,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>cutNo: cb.dataset.cut,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>name: cb.dataset.name</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}));</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1">function deleteSelectedRows() {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const checked = getCheckedRows();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (checked.length === 0) return alert('削除する行を選択してください');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// 🔸 確認用リストを作る</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const confirmList = checked</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.map(r =&gt; `・${r.project} | Cut:${r.cutNo} | 担当:${r.name}`)</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.join('\n');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const confirmMsg =</p>
+<p class="p1"><span class="Apple-converted-space">    </span>`以下の ${checked.length} 件を削除しますか？\n\n${confirmList}\n\n※この操作は元に戻せません。`;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (!confirm(confirmMsg)) return alert('削除をキャンセルしました。');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>google.script.run.withSuccessHandler(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>alert('削除しました');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>loadData();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}).deleteRowsByKeys(checked);</p>
+<p class="p1">}</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// ✅ 担当者プルダウン変更処理</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function updateAssigneeDropdown(project, cutNo, oldName, newName) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (oldName === newName) return;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>google.script.run</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.withSuccessHandler(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>console.log(`✅ 担当者更新: ${oldName} → ${newName}`);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>})</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.withFailureHandler(err =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>console.error('❌ 担当者更新エラー:', err);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>alert('担当者の更新に失敗しました');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>})</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.updateAssignee(project, cutNo, oldName, newName);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// 新規案件追加</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function addNewProject() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const name = document.getElementById("newProjectName").value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const type = document.getElementById("newProjectType").value;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!name) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>alert("案件名を入力してください！");</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>google.script.run</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.withSuccessHandler(res =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (res === 'exists') {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>alert(`案件「${name}」は既に登録されています。`);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>} else if (res === 'ok') {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>alert(`案件「${name}」を追加しました (${type})`);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>alert(`案件「${name}」の追加結果: ${res}`);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>document.getElementById("newProjectName").value = "";</p>
+<p class="p1"><span class="Apple-converted-space">          </span>google.script.run.withSuccessHandler(list =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const projectSel = document.getElementById('projectFilter');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>projectSel.innerHTML = '&lt;option value=""&gt;すべて&lt;/option&gt;' + list.map(p =&gt; `&lt;option&gt;${p}&lt;/option&gt;`).join('');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const dl = document.getElementById('projectList');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (dl) dl.innerHTML = list.map(p =&gt; `&lt;option value="${p}"&gt;`).join('');</p>
+<p class="p1"><span class="Apple-converted-space">          </span>}).getProjectListForDropdown();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>})</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.withFailureHandler(err =&gt; alert("追加に失敗しました: " + err.message))</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.addProjectToSheet(name, type);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// --- Custom Project Dropdown ---</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function showProjectDropdown() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const ul = document.getElementById('projectDropdown');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const options = (window._projectList || []);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>ul.innerHTML = options.map(o =&gt; `&lt;li onclick="selectProject('${o}')"&gt;${o}&lt;/li&gt;`).join('');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>ul.style.display = 'block';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function filterProjectList(value) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const ul = document.getElementById('projectDropdown');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const options = (window._projectList || []);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>ul.innerHTML = options</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.filter(o =&gt; o.includes(value))</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.map(o =&gt; `&lt;li onclick="selectProject('${o}')"&gt;${o}&lt;/li&gt;`)</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.join('');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function selectProject(value) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('multiProject').value = value;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('projectDropdown').style.display = 'none';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.addEventListener('click', (e) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!e.target.closest('.dropdown-wrapper')) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('projectDropdown').style.display = 'none';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// ==== チェック者ボタンの描画 ====</p>
+<p class="p1"><span class="Apple-converted-space">  </span>function renderCheckerButtons() {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>google.script.run.withSuccessHandler(list =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const container = document.getElementById('checkerButtons');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!container) return;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const filtered = list.filter(name =&gt; name === '中山' || name === 'マイケル');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>container.innerHTML = filtered.map(name =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const colorStyles =</p>
+<p class="p1"><span class="Apple-converted-space">          </span>name === '中山'</p>
+<p class="p1"><span class="Apple-converted-space">            </span>? `background: #b6e2b6;</p>
+<p class="p1"><span class="Apple-converted-space">               </span>border: 1px solid #81c784;</p>
+<p class="p1"><span class="Apple-converted-space">               </span>box-shadow: 0 2px 4px rgba(129, 199, 132, 0.4);`</p>
+<p class="p1"><span class="Apple-converted-space">            </span>: `background: #ffd68a;</p>
+<p class="p1"><span class="Apple-converted-space">               </span>border: 1px solid #ffb74d;</p>
+<p class="p1"><span class="Apple-converted-space">               </span>box-shadow: 0 2px 4px rgba(255, 183, 77, 0.4);`;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- vivid hover color ---</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// onmouseover: vivid green for 中山, vivid orange-yellow for マイケル</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// onmouseout: restore to original color</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return `</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button</p>
+<p class="p1"><span class="Apple-converted-space">            </span>class="tab-button"</p>
+<p class="p1"><span class="Apple-converted-space">            </span>style="</p>
+<p class="p1"><span class="Apple-converted-space">              </span>${colorStyles}</p>
+<p class="p1"><span class="Apple-converted-space">              </span>color: #333;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>font-size: 16px;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>font-weight: bold;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>border-radius: 18px;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>padding: 10px 24px;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>margin: 6px 8px;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>transition: all 0.2s ease;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>"</p>
+<p class="p1"><span class="Apple-converted-space">            </span>onmouseover="this.style.background = (this.textContent.includes('中山') ? '#9ed69e' : '#ffc966'); this.style.transform='translateY(-2px)';"</p>
+<p class="p1"><span class="Apple-converted-space">            </span>onmouseout="this.style.background = (this.textContent.includes('中山') ? '#b6e2b6' : '#ffd68a'); this.style.transform='translateY(0)';"</p>
+<p class="p1"><span class="Apple-converted-space">            </span>onclick="showCheckerCuts('${name}')"</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>${name}チェック待ち</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}).join('');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}).getCheckerList();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>function showCheckerCuts(name) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>google.script.run.withSuccessHandler(list =&gt; renderCheckerCuts(name, list)).getCheckerCuts(name);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>function renderCheckerCuts(name, list) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (!list || list.length === 0) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('table').innerHTML = `&lt;p&gt;${name} さんのチェック待ちはありません。&lt;/p&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// 🔹 締切日が早い順にソート</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const sortedList = list.slice().sort((a, b) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const da = new Date(a['締切日'] || '2100-01-01');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const db = new Date(b['締切日'] || '2100-01-01');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return da - db;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>let html = `</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div style="display:flex; justify-content:space-between; align-items:center;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h3&gt;${name} さんのチェック担当一覧&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button onclick="refreshCheckerCuts('${name}')" style="</p>
+<p class="p1"><span class="Apple-converted-space">          </span>background:linear-gradient(135deg,#ffd6e8,#ffc1d9);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>border:none;border-radius:16px;padding:6px 14px;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>font-weight:bold;cursor:pointer;transition:all 0.2s ease;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>"&gt;🔄 更新&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>html += '&lt;table border="1" cellspacing="0" style="width:100%; text-align:center; font-size:13px;"&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>html += '&lt;tr style="background:#ffe4f0;"&gt;&lt;th&gt;案件名&lt;/th&gt;&lt;th&gt;カットNo&lt;/th&gt;&lt;th&gt;担当者&lt;/th&gt;&lt;th&gt;作業内容&lt;/th&gt;&lt;th&gt;ステータス&lt;/th&gt;&lt;th&gt;締切日&lt;/th&gt;&lt;th&gt;備考&lt;/th&gt;&lt;/tr&gt;';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>let lastProject = '';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>sortedList.forEach(r =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const proj = r['案件名'] || '';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (lastProject &amp;&amp; lastProject !== proj) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>html += `&lt;tr&gt;&lt;td colspan="7" style="height:10px; background:#fff;"&gt;&lt;/td&gt;&lt;/tr&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>lastProject = proj;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const projCell = decorateProject(r['案件名'], r['案件アイコン']);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const dueDate = r['締切日'] || '';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const workType = r['作業内容'] || '';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const status = r['ステータス'] || '';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const statusBaseColor = getColor(status, '', '');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const note = r['備考'] || '';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const shortNote = note.length &gt; 10 ? note.substring(0, 10) + '…' : note;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>let dueCellColor = 'white';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>let dueBlinkClass = '';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (dueDate) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const today = new Date();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const diff = (new Date(dueDate.replace(/-/g, '/')) - today) / (1000 * 60 * 60 * 24);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (diff &lt; 0) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>dueCellColor = '#f8b7b7';</p>
+<p class="p1"><span class="Apple-converted-space">          </span>dueBlinkClass = 'blink-deadline';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>} else if (diff &lt;= 3) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>dueCellColor = '#fff3cd';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>html += `&lt;tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;td&gt;${projCell}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;td&gt;${r['カットNo']}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;td&gt;${r['担当者']}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;td&gt;${workType}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;td style="background:${statusBaseColor}"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;select onchange="updateStatusAndCheckerFromCheckerPage(</p>
+<p class="p1"><span class="Apple-converted-space">            </span>'${r['案件名']}',</p>
+<p class="p1"><span class="Apple-converted-space">            </span>'${r['カットNo']}',</p>
+<p class="p1"><span class="Apple-converted-space">            </span>'${r['担当者']}',</p>
+<p class="p1"><span class="Apple-converted-space">            </span>this.value,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>'${name}'</p>
+<p class="p1"><span class="Apple-converted-space">          </span>)"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;option ${status === 'チェック待ち' ? 'selected' : ''}&gt;チェック待ち&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;option ${status === 'チェックOK' ? 'selected' : ''}&gt;チェックOK&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;option ${status === 'リテイク' ? 'selected' : ''}&gt;リテイク&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;td class="${dueBlinkClass}" style="background:${dueCellColor}"&gt;${dueDate}&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;td title="${note}"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;input type="text"</p>
+<p class="p1"><span class="Apple-converted-space">            </span>title="${r['備考'] || ''}"</p>
+<p class="p1"><span class="Apple-converted-space">            </span>value="${(r['備考'] || '').length &gt; 20 ? (r['備考'].slice(0, 20) + '…') : (r['備考'] || '')}"</p>
+<p class="p1"><span class="Apple-converted-space">            </span>style="width:95%;font-size:12px;"</p>
+<p class="p1"><span class="Apple-converted-space">            </span>onfocus="if(this.value==='${(r['備考'] || '').slice(0, 20) + ((r['備考'] || '').length &gt; 20 ? '…' : '')}') this.value='${(r['備考'] || '').replace(/\"/g, '&amp;quot;')}'"</p>
+<p class="p1"><span class="Apple-converted-space">            </span>onblur="updateNote('${r['案件名']}', '${r['カットNo']}', '${r['担当者'] || name}', this.value)"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/tr&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>html += '&lt;/table&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('table').innerHTML = html;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>function refreshCheckerCuts(name) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>google.script.run.withSuccessHandler(list =&gt; renderCheckerCuts(name, list)).getCheckerCuts(name);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// ステータス変更＋チェック者更新（チェック担当ページ用）</p>
+<p class="p1"><span class="Apple-converted-space">  </span>function updateStatusAndCheckerFromCheckerPage(project, cutNo, name, newStatus, checkerName) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>google.script.run</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.withSuccessHandler(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>console.log(`✅ ${checkerName}ページ ステータス更新完了（画面更新なし）`);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>})</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.withFailureHandler(err =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>alert("更新に失敗しました: " + err.message);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>})</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.updateStatusAndChecker(project, cutNo, name, newStatus, checkerName);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+</body>
+</html>

@@ -5,6 +5,7 @@ import { MonthlySummary } from "@/components/MonthlySummary";
 import { AllAssignees } from "@/components/AllAssignees";
 import { AssigneeTasks } from "@/components/AssigneeTasks";
 import { CheckList } from "@/components/CheckList";
+import { CompletedTasks } from "@/components/CompletedTasks";
 import { BulkCreate } from "@/components/BulkCreate";
 import { Settings } from "@/components/Settings";
 
@@ -17,6 +18,7 @@ export default function Dashboard() {
     { id: "all_tasks", label: "全員の手持ち", icon: "👥" },
     { id: "my_tasks", label: "担当者別", icon: "👤" },
     { id: "checks", label: "チェック一覧", icon: "👀" },
+    { id: "completed", label: "完了案件", icon: "🎉" },
     { id: "bulk", label: "まとめ登録", icon: "✨" },
     { id: "settings", label: "設定", icon: "⚙️" },
   ];
@@ -76,6 +78,10 @@ export default function Dashboard() {
             
             <TabsContent value="checks" className="mt-0 outline-none">
               <CheckList />
+            </TabsContent>
+
+            <TabsContent value="completed" className="mt-0 outline-none">
+              <CompletedTasks />
             </TabsContent>
             
             <TabsContent value="bulk" className="mt-0 outline-none">

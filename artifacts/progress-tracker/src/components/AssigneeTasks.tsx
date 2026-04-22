@@ -15,7 +15,13 @@ export function AssigneeTasks() {
 
   const filteredTasks = useMemo(() => {
     if (!tasks || !selectedMember) return [];
-    return tasks.filter(t => t.assignee === selectedMember);
+    return tasks.filter(
+      t =>
+        t.assignee === selectedMember &&
+        t.status !== '完了' &&
+        t.status !== '作業不要' &&
+        t.status !== '提出済み'
+    );
   }, [tasks, selectedMember]);
 
   // 初期値設定
